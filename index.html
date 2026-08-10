@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d62828">
+
+<title>Sabores Caseros | Comida lista para tu freezer</title>
+<meta name="description" content="Pizzas, empanadas, milanesas, arrollados y tartas caseras. Pedí online y recibí tu pedido.">
+
+<style>
+:root{
+    --primary:#d62828;
+    --primary-dark:#a91f1f;
+    --secondary:#fcbf49;
+    --cream:#fff8ed;
+    --dark:#1c1c1c;
+    --text:#3b3b3b;
+    --white:#ffffff;
+    --green:#25d366;
+    --border:#eadfd0;
+    --shadow:0 12px 35px rgba(0,0,0,.10);
+    --radius:20px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+}
+
+button,
+input,
+textarea,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:900;
+    font-size:1.25rem;
+}
+
+.logo-icon{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:var(--primary);
+    display:grid;
+    place-items:center;
+    color:white;
+    font-size:1.35rem;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:700;
+    font-size:.95rem;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.cart-button{
+    border:0;
+    background:var(--dark);
+    color:white;
+    border-radius:14px;
+    padding:11px 16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+}
+
+.cart-count{
+    background:var(--secondary);
+    color:#111;
+    min-width:24px;
+    height:24px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:.8rem;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,
+        rgba(28,28,28,.88) 0%,
+        rgba(28,28,28,.70) 45%,
+        rgba(28,28,28,.25) 100%),
+        url("https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.hero-content{
+    max-width:650px;
+    color:white;
+    padding:80px 0;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    padding:8px 14px;
+    border-radius:100px;
+    font-size:.9rem;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(2.6rem,6vw,5rem);
+    line-height:1.02;
+    margin-bottom:22px;
+    letter-spacing:-2px;
+}
+
+.hero h1 span{
+    color:var(--secondary);
+}
+
+.hero p{
+    font-size:1.18rem;
+    max-width:580px;
+    color:#f3f3f3;
+    margin-bottom:32px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+}
+
+.btn{
+    border:0;
+    padding:15px 23px;
+    border-radius:14px;
+    font-weight:900;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+.btn-light{
+    background:white;
+    color:var(--dark);
+}
+
+.btn-light:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   TRUST BAR
+========================= */
+
+.trust{
+    background:white;
+    border-bottom:1px solid var(--border);
+}
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:25px 0;
+}
+
+.trust-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.trust-icon{
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    background:#fff1dc;
+    display:grid;
+    place-items:center;
+    font-size:1.3rem;
+}
+
+.trust-item strong{
+    display:block;
+    color:var(--dark);
+}
+
+.trust-item span{
+    font-size:.82rem;
+    color:#777;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:85px 0;
+}
+
+.section-head{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 45px;
+}
+
+.section-head .eyebrow{
+    color:var(--primary);
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:.8rem;
+    margin-bottom:8px;
+}
+
+.section-head h2{
+    font-size:clamp(2rem,4vw,3.2rem);
+    color:var(--dark);
+    line-height:1.1;
+    margin-bottom:13px;
+}
+
+.section-head p{
+    color:#777;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories{
+    background:white;
+}
+
+.category-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:35px;
+}
+
+.category-btn{
+    border:1px solid var(--border);
+    background:white;
+    color:var(--dark);
+    padding:10px 17px;
+    border-radius:100px;
+    font-weight:800;
+}
+
+.category-btn.active,
+.category-btn:hover{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:white;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.product-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.04);
+    transition:.25s;
+    display:flex;
+    flex-direction:column;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+}
+
+.product-image{
+    height:220px;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.product-card:hover .product-image img{
+    transform:scale(1.05);
+}
+
+.product-tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:white;
+    color:var(--primary);
+    padding:6px 10px;
+    border-radius:9px;
+    font-size:.75rem;
+    font-weight:900;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+.product-info{
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.product-info h3{
+    color:var(--dark);
+    font-size:1.25rem;
+    margin-bottom:7px;
+}
+
+.product-info p{
+    color:#777;
+    font-size:.9rem;
+    margin-bottom:17px;
+    flex:1;
+}
+
+.product-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.price{
+    color:var(--primary);
+    font-size:1.3rem;
+    font-weight:900;
+}
+
+.add-btn{
+    border:0;
+    background:var(--dark);
+    color:white;
+    border-radius:11px;
+    padding:11px 14px;
+    font-weight:900;
+}
+
+.add-btn:hover{
+    background:var(--primary);
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.how{
+    background:#fff4e3;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.step{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    border:1px solid var(--border);
+}
+
+.step-number{
+    width:55px;
+    height:55px;
+    background:var(--primary);
+    color:white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-weight:900;
+    font-size:1.2rem;
+    margin:0 auto 18px;
+}
+
+.step h3{
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+/* =========================
+   BENEFITS
+========================= */
+
+.benefits{
+    background:white;
+}
+
+.benefit-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.benefit-image{
+    min-height:480px;
+    border-radius:28px;
+    background:
+        linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+}
+
+.benefit-content h2{
+    color:var(--dark);
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.1;
+    margin-bottom:18px;
+}
+
+.benefit-content>p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.benefit-list{
+    list-style:none;
+    display:grid;
+    gap:15px;
+}
+
+.benefit-list li{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+}
+
+.check{
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    background:#e7f8ed;
+    color:#159447;
+    display:grid;
+    place-items:center;
+    flex:none;
+    font-weight:900;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+    padding:70px 0;
+}
+
+.cta-box{
+    background:
+        linear-gradient(120deg,rgba(214,40,40,.96),rgba(169,31,31,.92)),
+        url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    color:white;
+    border-radius:30px;
+    padding:65px 40px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.cta-box h2{
+    font-size:clamp(2rem,4vw,3.5rem);
+    line-height:1.05;
+    margin-bottom:15px;
+}
+
+.cta-box p{
+    max-width:600px;
+    margin:0 auto 25px;
+    color:#ffeaea;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:var(--dark);
+    color:#aaa;
+    padding:45px 0 25px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:30px;
+}
+
+footer h3{
+    color:white;
+    margin-bottom:12px;
+}
+
+footer p{
+    font-size:.9rem;
+}
+
+footer a{
+    color:#aaa;
+    text-decoration:none;
+    display:block;
+    margin-bottom:7px;
+}
+
+footer a:hover{
+    color:white;
+}
+
+.footer-bottom{
+    border-top:1px solid #333;
+    padding-top:20px;
+    text-align:center;
+    font-size:.8rem;
+}
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:1500;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    text-decoration:none;
+    font-size:1.7rem;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+/* =========================
+   CART OVERLAY
+========================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:2000;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+}
+
+.overlay.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.cart-panel{
+    position:absolute;
+    right:0;
+    top:0;
+    width:min(460px,100%);
+    height:100%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    transform:translateX(100%);
+    transition:.3s;
+}
+
+.overlay.open .cart-panel{
+    transform:translateX(0);
+}
+
+.cart-header{
+    padding:20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart-header h2{
+    color:var(--dark);
+}
+
+.close-cart{
+    border:0;
+    background:#f2f2f2;
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    font-size:1.2rem;
+}
+
+.cart-items{
+    flex:1;
+    overflow:auto;
+    padding:20px;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:70px 20px;
+    color:#888;
+}
+
+.empty-cart-icon{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.cart-item{
+    display:grid;
+    grid-template-columns:70px 1fr auto;
+    gap:12px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item img{
+    width:70px;
+    height:65px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.cart-item h4{
+    color:var(--dark);
+    font-size:.95rem;
+}
+
+.cart-item-price{
+    color:var(--primary);
+    font-weight:900;
+    font-size:.85rem;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:7px;
+}
+
+.quantity button{
+    width:25px;
+    height:25px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:7px;
+}
+
+.quantity span{
+    min-width:20px;
+    text-align:center;
+    font-weight:800;
+}
+
+.remove{
+    border:0;
+    background:none;
+    color:#aaa;
+    font-size:.8rem;
+    margin-top:4px;
+}
+
+.cart-footer{
+    border-top:1px solid var(--border);
+    padding:20px;
+}
+
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.total-row span{
+    color:#777;
+}
+
+.total-row strong{
+    color:var(--dark);
+    font-size:1.5rem;
+}
+
+.checkout-btn{
+    width:100%;
+    border:0;
+    background:var(--green);
+    color:white;
+    padding:15px;
+    border-radius:13px;
+    font-weight:900;
+    font-size:1rem;
+}
+
+.checkout-btn:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+}
+
+/* =========================
+   ORDER MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:2500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+}
+
+.modal.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(560px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:24px;
+    padding:28px;
+    position:relative;
+}
+
+.modal-box h2{
+    color:var(--dark);
+    margin-bottom:5px;
+}
+
+.modal-subtitle{
+    color:#777;
+    margin-bottom:22px;
+    font-size:.9rem;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:800;
+    color:var(--dark);
+    margin-bottom:6px;
+    font-size:.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:11px;
+    padding:12px 13px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:var(--primary);
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.close-modal{
+    position:absolute;
+    right:18px;
+    top:18px;
+    width:38px;
+    height:38px;
+    border:0;
+    background:#f1f1f1;
+    border-radius:10px;
+}
+
+.order-summary{
+    background:#fff7eb;
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:13px;
+    margin:20px 0;
+}
+
+.order-summary h3{
+    color:var(--dark);
+    font-size:1rem;
+    margin-bottom:10px;
+}
+
+.summary-line{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    font-size:.88rem;
+    margin-bottom:5px;
+}
+
+.summary-total{
+    border-top:1px solid #e4d5bf;
+    margin-top:10px;
+    padding-top:10px;
+    display:flex;
+    justify-content:space-between;
+    font-weight:900;
+}
+
+.send-order{
+    width:100%;
+    border:0;
+    background:var(--green);
+    color:white;
+    padding:15px;
+    border-radius:13px;
+    font-weight:900;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .trust-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .benefit-layout{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .benefit-image{
+        min-height:350px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:65px 0;
+    }
+
+    .hero{
+        min-height:650px;
+        background-position:center;
+    }
+
+    .hero-content{
+        padding:60px 0;
+    }
+
+    .hero h1{
+        letter-spacing:-1px;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .hero-buttons .btn{
+        width:100%;
+    }
+
+    .trust-grid{
+        grid-template-columns:1fr 1fr;
+        gap:14px;
+    }
+
+    .trust-item{
+        align-items:flex-start;
+    }
+
+    .trust-item span{
+        display:block;
+        line-height:1.3;
+    }
+
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-image{
+        height:230px;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .benefit-image{
+        min-height:300px;
+    }
+
+    .cta-box{
+        padding:50px 22px;
+        border-radius:22px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .cart-button{
+        padding:10px 12px;
+    }
+
+    .logo span{
+        display:none;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav">
+
+        <a href="#" class="logo">
+            <div class="logo-icon">🍕</div>
+            <span>Sabores Caseros</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#productos">Productos</a>
+            <a href="#como-funciona">Cómo pedir</a>
+            <a href="#nosotros">Nosotros</a>
+        </nav>
+
+        <button class="cart-button" onclick="openCart()">
+            🛒 Pedido
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🏠 Hecho de manera casera
+            </div>
+
+            <h1>
+                Sabor casero,<br>
+                <span>listo para tu freezer.</span>
+            </h1>
+
+            <p>
+                Pizzas, empanadas, milanesas, arrollados y tartas
+                preparadas con mucho sabor para que tengas siempre
+                algo rico y práctico para cocinar.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn btn-primary" onclick="openCart()">
+                    🛒 Hacer mi pedido
+                </button>
+
+                <a href="#productos" class="btn btn-light">
+                    Ver productos
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST -->
+<div class="trust">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <div class="trust-icon">🏠</div>
+            <div>
+                <strong>Casero</strong>
+                <span>Preparado con dedicación</span>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">❄️</div>
+            <div>
+                <strong>Freezados</strong>
+                <span>Prácticos para conservar</span>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">🔥</div>
+            <div>
+                <strong>Listos para cocinar</strong>
+                <span>Del freezer al horno</span>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">📲</div>
+            <div>
+                <strong>Pedido fácil</strong>
+                <span>Pedís directamente por WhatsApp</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PRODUCTS -->
+<section class="categories" id="productos">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="eyebrow">Nuestro menú</div>
+
+            <h2>
+                Elegí tus favoritos
+            </h2>
+
+            <p>
+                Armá tu pedido seleccionando los productos y las cantidades
+                que querés llevar.
+            </p>
+
+        </div>
+
+
+        <div class="category-buttons">
+
+            <button class="category-btn active" onclick="filterProducts('todos',this)">
+                Todos
+            </button>
+
+            <button class="category-btn" onclick="filterProducts('pizzas',this)">
+                🍕 Pizzas
+            </button>
+
+            <button class="category-btn" onclick="filterProducts('empanadas',this)">
+                🥟 Empanadas
+            </button>
+
+            <button class="category-btn" onclick="filterProducts('milanesas',this)">
+                🍗 Milanesas
+            </button>
+
+            <button class="category-btn" onclick="filterProducts('otros',this)">
+                🥧 Otros
+            </button>
+
+        </div>
+
+
+        <div class="products-grid" id="productsGrid">
+
+
+            <!-- PIZZA -->
+            <article class="product-card" data-category="pizzas">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezada
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+                        alt="Pizza de mozzarella"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Pizza de mozzarella</h3>
+
+                    <p>
+                        Pizza casera de mozzarella, preparada para
+                        llevar directamente al horno.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $8.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(1)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- EMPANADAS POLLO -->
+            <article class="product-card" data-category="empanadas">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezadas
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+                        alt="Empanadas de pollo"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Empanadas de pollo</h3>
+
+                    <p>
+                        Empanadas caseras rellenas de pollo.
+                        Ideales para tener siempre listas en el freezer.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $7.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(2)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- EMPANADAS CARNE -->
+            <article class="product-card" data-category="empanadas">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezadas
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
+                        alt="Empanadas de carne"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Empanadas de carne</h3>
+
+                    <p>
+                        Empanadas caseras de carne, congeladas
+                        y listas para cocinar.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $7.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(3)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- EMPANADAS JYQ -->
+            <article class="product-card" data-category="empanadas">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezadas
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+                        alt="Empanadas de jamón y queso"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Empanadas de JyQ</h3>
+
+                    <p>
+                        Clásicas empanadas de jamón y queso
+                        preparadas de manera casera.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $7.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(4)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- MILANESAS -->
+            <article class="product-card" data-category="milanesas">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        🥩 Frescas
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
+                        alt="Milanesas de pollo"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Milanesas de pollo</h3>
+
+                    <p>
+                        Milanesas frescas de pollo listas para
+                        cocinar y disfrutar.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $9.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(5)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARROLLADO -->
+            <article class="product-card" data-category="otros">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezado
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+                        alt="Arrollado de pollo"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Arrollado de pollo</h3>
+
+                    <p>
+                        Arrollado de pollo casero, preparado para
+                        conservar en el freezer.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $12.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(6)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- TARTA VERDURAS -->
+            <article class="product-card" data-category="otros">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezada
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
+                        alt="Tarta de verduras"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Tarta de verduras</h3>
+
+                    <p>
+                        Tarta casera de verduras, práctica y
+                        lista para cocinar.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $8.500
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(7)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- TARTA POLLO -->
+            <article class="product-card" data-category="otros">
+
+                <div class="product-image">
+
+                    <span class="product-tag">
+                        ❄️ Freezada
+                    </span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+                        alt="Tarta de pollo"
+                    >
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Tarta de pollo</h3>
+
+                    <p>
+                        Tarta casera de pollo lista para
+                        conservar y cocinar cuando quieras.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            $9.000
+                        </span>
+
+                        <button class="add-btn"
+                            onclick="addToCart(8)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW -->
+<section class="how" id="como-funciona">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="eyebrow">Así de fácil</div>
+
+            <h2>
+                Hacé tu pedido en minutos
+            </h2>
+
+            <p>
+                No necesitás registrarte ni completar formularios eternos.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <h3>Elegí</h3>
+
+                <p>
+                    Seleccioná los productos que querés
+                    y agregalos a tu pedido.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <h3>Revisá</h3>
+
+                <p>
+                    Abrí tu carrito, revisá las cantidades
+                    y confirmá el total.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <h3>Mandanos tu pedido</h3>
+
+                <p>
+                    Tocá enviar y el pedido se abrirá
+                    automáticamente en WhatsApp.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+<section class="benefits" id="nosotros">
+
+    <div class="container benefit-layout">
+
+        <div class="benefit-image"></div>
+
+        <div class="benefit-content">
+
+            <h2>
+                Tener algo rico en el freezer cambia todo.
+            </h2>
+
+            <p>
+                Preparamos nuestros productos pensando en quienes
+                quieren comer rico sin tener que cocinar desde cero
+                todos los días.
+            </p>
+
+            <ul class="benefit-list">
+
+                <li>
+                    <span class="check">✓</span>
+                    <span>
+                        <strong>Preparaciones caseras</strong><br>
+                        Elaboradas con dedicación.
+                    </span>
+                </li>
+
+                <li>
+                    <span class="check">✓</span>
+                    <span>
+                        <strong>Prácticas</strong><br>
+                        Guardás en el freezer y tenés comida disponible.
+                    </span>
+                </li>
+
+                <li>
+                    <span class="check">✓</span>
+                    <span>
+                        <strong>Variedad</strong><br>
+                        Pizzas, empanadas, milanesas y más.
+                    </span>
+                </li>
+
+                <li>
+                    <span class="check">✓</span>
+                    <span>
+                        <strong>Pedido simple</strong><br>
+                        Elegís desde la web y recibimos tu pedido por WhatsApp.
+                    </span>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <h2>
+                ¿Qué vas a llevar hoy?
+            </h2>
+
+            <p>
+                Armá tu pedido, llená tu freezer y olvidate de pensar
+                qué cocinar la próxima vez.
+            </p>
+
+            <button class="btn btn-light" onclick="openCart()">
+                🛒 Hacer mi pedido
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>🍕 Sabores Caseros</h3>
+
+                <p>
+                    Comida casera preparada para que tengas
+                    siempre algo rico y práctico en casa.
+                </p>
+            </div>
+
+            <div>
+                <h3>Secciones</h3>
+
+                <a href="#productos">Productos</a>
+                <a href="#como-funciona">Cómo pedir</a>
+                <a href="#nosotros">Nosotros</a>
+            </div>
+
+            <div>
+                <h3>Contacto</h3>
+
+                <a href="#" onclick="openCart();return false;">
+                    Hacer un pedido
+                </a>
+
+                <a href="https://wa.me/5491100000000"
+                   target="_blank">
+                    WhatsApp
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Sabores Caseros · Todos los derechos reservados.
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- WHATSAPP -->
+<a
+    class="whatsapp"
+    href="https://wa.me/5491100000000"
+    target="_blank"
+    aria-label="WhatsApp">
+    💬
+</a>
+
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay">
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+
+            <h2>🛒 Mi pedido</h2>
+
+            <button class="close-cart" onclick="closeCart()">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems">
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <strong>
+                    Tu pedido está vacío
+                </strong>
+
+                <p>
+                    Agregá algunos productos para comenzar.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="total-row">
+
+                <span>Total estimado</span>
+
+                <strong id="cartTotal">
+                    $0
+                </strong>
+
+            </div>
+
+            <button
+                class="checkout-btn"
+                id="checkoutButton"
+                onclick="openOrderModal()"
+                disabled>
+                Continuar pedido →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ORDER MODAL -->
+<div class="modal" id="orderModal">
+
+    <div class="modal-box">
+
+        <button class="close-modal" onclick="closeOrderModal()">
+            ✕
+        </button>
+
+        <h2>Finalizar pedido</h2>
+
+        <p class="modal-subtitle">
+            Completá tus datos y te llevamos el pedido a WhatsApp.
+        </p>
+
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label>Nombre</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Tu nombre">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Teléfono</label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Tu teléfono">
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>¿Cómo querés recibirlo?</label>
+
+            <select id="deliveryMethod">
+
+                <option value="Retiro">
+                    Retiro
+                </option>
+
+                <option value="Envío">
+                    Envío
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Dirección</label>
+
+            <input
+                type="text"
+                id="customerAddress"
+                placeholder="Dirección para el envío">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Comentario</label>
+
+            <textarea
+                id="customerComment"
+                rows="3"
+                placeholder="Algún detalle que quieras indicarnos..."></textarea>
+
+        </div>
+
+
+        <div class="order-summary">
+
+            <h3>Resumen del pedido</h3>
+
+            <div id="modalSummary"></div>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <strong id="modalTotal">
+                    $0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button class="send-order" onclick="sendOrder()">
+
+            💬 Enviar pedido por WhatsApp
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   CONFIGURACIÓN
+========================================= */
+
+/*
+    CAMBIAR ESTE NÚMERO POR EL WHATSAPP REAL.
+
+    Formato:
+    549 + código de área + número
+
+    Ejemplo:
+    5491123456789
+*/
+
+const WHATSAPP_NUMBER = "5491100000000";
+
+
+/* =========================================
+   PRODUCTOS
+========================================= */
+
+const products = {
+
+    1:{
+        name:"Pizza de mozzarella",
+        price:8000,
+        image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+    },
+
+    2:{
+        name:"Empanadas de pollo",
+        price:7000,
+        image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+    },
+
+    3:{
+        name:"Empanadas de carne",
+        price:7000,
+        image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
+    },
+
+    4:{
+        name:"Empanadas de JyQ",
+        price:7000,
+        image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+    },
+
+    5:{
+        name:"Milanesas de pollo",
+        price:9000,
+        image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
+    },
+
+    6:{
+        name:"Arrollado de pollo",
+        price:12000,
+        image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+    },
+
+    7:{
+        name:"Tarta de verduras",
+        price:8500,
+        image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
+    },
+
+    8:{
+        name:"Tarta de pollo",
+        price:9000,
+        image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+    }
+
+};
+
+
+/* =========================================
+   CARRITO
+========================================= */
+
+let cart = {};
+
+
+/* AGREGAR */
+
+function addToCart(id){
+
+    if(!cart[id]){
+        cart[id] = 1;
+    }else{
+        cart[id]++;
+    }
+
+    updateCart();
+
+    openCart();
+
+}
+
+
+/* RESTAR */
+
+function decrease(id){
+
+    if(!cart[id]) return;
+
+    cart[id]--;
+
+    if(cart[id] <= 0){
+        delete cart[id];
+    }
+
+    updateCart();
+
+}
+
+
+/* AUMENTAR */
+
+function increase(id){
+
+    if(!cart[id]){
+        cart[id] = 1;
+    }else{
+        cart[id]++;
+    }
+
+    updateCart();
+
+}
+
+
+/* ELIMINAR */
+
+function removeFromCart(id){
+
+    delete cart[id];
+
+    updateCart();
+
+}
+
+
+/* =========================================
+   ACTUALIZAR CARRITO
+========================================= */
+
+function updateCart(){
+
+    const container =
+        document.getElementById("cartItems");
+
+    const countElement =
+        document.getElementById("cartCount");
+
+    const totalElement =
+        document.getElementById("cartTotal");
+
+    const checkout =
+        document.getElementById("checkoutButton");
+
+
+    let totalItems = 0;
+    let total = 0;
+
+
+    Object.keys(cart).forEach(id => {
+
+        totalItems += cart[id];
+
+        total +=
+            products[id].price *
+            cart[id];
+
+    });
+
+
+    countElement.textContent =
+        totalItems;
+
+
+    totalElement.textContent =
+        formatPrice(total);
+
+
+    checkout.disabled =
+        totalItems === 0;
+
+
+    if(totalItems === 0){
+
+        container.innerHTML = `
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <strong>
+                    Tu pedido está vacío
+                </strong>
+
+                <p>
+                    Agregá algunos productos para comenzar.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML = "";
+
+
+    Object.keys(cart).forEach(id => {
+
+        const product =
+            products[id];
+
+        const quantity =
+            cart[id];
+
+        const subtotal =
+            product.price * quantity;
+
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "cart-item";
+
+
+        item.innerHTML = `
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <div>
+
+                <h4>
+                    ${product.name}
+                </h4>
+
+                <div class="cart-item-price">
+                    ${formatPrice(subtotal)}
+                </div>
+
+                <div class="quantity">
+
+                    <button
+                        onclick="decrease(${id})">
+                        −
+                    </button>
+
+                    <span>
+                        ${quantity}
+                    </span>
+
+                    <button
+                        onclick="increase(${id})">
+                        +
+                    </button>
+
+                </div>
+
+                <button
+                    class="remove"
+                    onclick="removeFromCart(${id})">
+                    Eliminar
+                </button>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================================
+   PRECIO
+========================================= */
+
+function formatPrice(value){
+
+    return "$" +
+        value.toLocaleString("es-AR");
+
+}
+
+
+/* =========================================
+   ABRIR CARRITO
+========================================= */
+
+function openCart(){
+
+    document
+        .getElementById("cartOverlay")
+        .classList.add("open");
+
+}
+
+
+/* =========================================
+   CERRAR CARRITO
+========================================= */
+
+function closeCart(){
+
+    document
+        .getElementById("cartOverlay")
+        .classList.remove("open");
+
+}
+
+
+/* =========================================
+   MODAL PEDIDO
+========================================= */
+
+function openOrderModal(){
+
+    if(Object.keys(cart).length === 0){
+        return;
+    }
+
+
+    updateModalSummary();
+
+
+    document
+        .getElementById("orderModal")
+        .classList.add("open");
+
+}
+
+
+/* =========================================
+   CERRAR MODAL
+========================================= */
+
+function closeOrderModal(){
+
+    document
+        .getElementById("orderModal")
+        .classList.remove("open");
+
+}
+
+
+/* =========================================
+   RESUMEN MODAL
+========================================= */
+
+function updateModalSummary(){
+
+    const summary =
+        document.getElementById("modalSummary");
+
+    const totalElement =
+        document.getElementById("modalTotal");
+
+
+    let total = 0;
+
+    summary.innerHTML = "";
+
+
+    Object.keys(cart).forEach(id => {
+
+        const product =
+            products[id];
+
+        const quantity =
+            cart[id];
+
+        const subtotal =
+            product.price * quantity;
+
+        total += subtotal;
+
+
+        summary.innerHTML += `
+
+            <div class="summary-line">
+
+                <span>
+                    ${quantity} × ${product.name}
+                </span>
+
+                <strong>
+                    ${formatPrice(subtotal)}
+                </strong>
+
+            </div>
+
+        `;
+
+    });
+
+
+    totalElement.textContent =
+        formatPrice(total);
+
+}
+
+
+/* =========================================
+   ENVIAR PEDIDO WHATSAPP
+========================================= */
+
+function sendOrder(){
+
+    const name =
+        document.getElementById("customerName")
+        .value.trim();
+
+    const phone =
+        document.getElementById("customerPhone")
+        .value.trim();
+
+    const method =
+        document.getElementById("deliveryMethod")
+        .value;
+
+    const address =
+        document.getElementById("customerAddress")
+        .value.trim();
+
+    const comment =
+        document.getElementById("customerComment")
+        .value.trim();
+
+
+    if(!name){
+
+        alert("Por favor ingresá tu nombre.");
+
+        return;
+
+    }
+
+
+    if(!phone){
+
+        alert("Por favor ingresá tu teléfono.");
+
+        return;
+
+    }
+
+
+    if(method === "Envío" && !address){
+
+        alert("Por favor ingresá la dirección.");
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+    let message =
+        "🍕 *NUEVO PEDIDO - SABORES CASEROS*%0A%0A";
+
+
+    message +=
+        "👤 *Cliente:* " +
+        encodeURIComponent(name) +
+        "%0A";
+
+    message +=
+        "📱 *Teléfono:* " +
+        encodeURIComponent(phone) +
+        "%0A";
+
+    message +=
+        "📦 *Modalidad:* " +
+        encodeURIComponent(method) +
+        "%0A";
+
+
+    if(method === "Envío"){
+
+        message +=
+            "📍 *Dirección:* " +
+            encodeURIComponent(address) +
+            "%0A";
+
+    }
+
+
+    message += "%0A";
+
+    message += "🛒 *PEDIDO:*%0A";
+
+
+    Object.keys(cart).forEach(id => {
+
+        const product =
+            products[id];
+
+        const quantity =
+            cart[id];
+
+        const subtotal =
+            product.price * quantity;
+
+        total += subtotal;
+
+
+        message +=
+            "• " +
+            encodeURIComponent(product.name) +
+            " x" +
+            quantity +
+            " — " +
+            encodeURIComponent(formatPrice(subtotal)) +
+            "%0A";
+
+    });
+
+
+    message += "%0A";
+
+    message +=
+        "💰 *TOTAL: " +
+        encodeURIComponent(formatPrice(total)) +
+        "*%0A";
+
+
+    if(comment){
+
+        message += "%0A";
+
+        message +=
+            "📝 *Comentario:* " +
+            encodeURIComponent(comment) +
+            "%0A";
+
+    }
+
+
+    message += "%0A";
+
+    message +=
+        "¡Hola! Quiero realizar este pedido 😊";
+
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        message;
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/* =========================================
+   FILTRO PRODUCTOS
+========================================= */
+
+function filterProducts(category,button){
+
+    document
+        .querySelectorAll(".category-btn")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+
+    button.classList.add("active");
+
+
+    document
+        .querySelectorAll(".product-card")
+        .forEach(card => {
+
+            if(
+                category === "todos" ||
+                card.dataset.category === category
+            ){
+
+                card.style.display = "";
+
+            }else{
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+}
+
+
+/* =========================================
+   CERRAR AL HACER CLICK AFUERA
+========================================= */
+
+document
+    .getElementById("cartOverlay")
+    .addEventListener("click",function(e){
+
+        if(e.target === this){
+            closeCart();
+        }
+
+    });
+
+
+document
+    .getElementById("orderModal")
+    .addEventListener("click",function(e){
+
+        if(e.target === this){
+            closeOrderModal();
+        }
+
+    });
+
+
+/* =========================================
+   INICIO
+========================================= */
+
+updateCart();
+
+</script>
+
+</body>
+</html>
