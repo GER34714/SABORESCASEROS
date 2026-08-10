@@ -57,7 +57,7 @@ button{
 }
 
 /* =========================
-   HEADER - MÁS COMPLETO
+   HEADER
 ========================= */
 
 header{
@@ -73,56 +73,56 @@ header{
 .header-top{
     background:var(--primary);
     color:white;
-    padding:6px 0;
+    padding:5px 0;
     text-align:center;
-    font-size:.78rem;
-    font-weight:700;
-    letter-spacing:.5px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.3px;
 }
 
 .header-top span{
     display:inline-block;
-    margin:0 12px;
+    margin:0 8px;
 }
 
 .header-top .emoji{
-    font-size:1rem;
+    font-size:.85rem;
 }
 
 .nav{
-    min-height:72px;
+    min-height:64px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:15px;
-    padding:8px 0;
+    gap:12px;
+    padding:6px 0;
 }
 
 .logo{
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:10px;
     text-decoration:none;
     color:var(--dark);
     flex-shrink:0;
 }
 
 .logo-img{
-    width:48px;
-    height:48px;
-    border-radius:14px;
+    width:42px;
+    height:42px;
+    border-radius:12px;
     object-fit:contain;
 }
 
 .logo-text{
     display:flex;
     flex-direction:column;
-    line-height:1.1;
+    line-height:1.05;
 }
 
 .logo-brand{
     font-weight:900;
-    font-size:1.3rem;
+    font-size:1.15rem;
     color:var(--dark);
     letter-spacing:-.5px;
 }
@@ -132,30 +132,33 @@ header{
 }
 
 .logo-sub{
-    font-size:.65rem;
-    color:#888;
+    font-size:.6rem;
+    color:#999;
     font-weight:600;
-    letter-spacing:.3px;
+    letter-spacing:.5px;
     text-transform:uppercase;
 }
 
 .nav-links{
     display:flex;
     align-items:center;
-    gap:25px;
+    gap:20px;
 }
 
 .nav-links a{
     text-decoration:none;
     color:var(--dark);
     font-weight:700;
-    font-size:.9rem;
+    font-size:.85rem;
     transition:color .2s;
     white-space:nowrap;
+    padding:4px 0;
+    border-bottom:2px solid transparent;
 }
 
 .nav-links a:hover{
     color:var(--primary);
+    border-bottom-color:var(--primary);
 }
 
 .nav-links .highlight-link{
@@ -163,7 +166,8 @@ header{
     background:#fff0eb;
     padding:6px 14px;
     border-radius:100px;
-    font-size:.8rem;
+    font-size:.78rem;
+    border-bottom:0;
 }
 
 .nav-links .highlight-link:hover{
@@ -171,28 +175,36 @@ header{
     color:white;
 }
 
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
 .cart-button{
     border:0;
     background:var(--dark);
     color:white;
-    border-radius:14px;
-    padding:11px 16px;
+    border-radius:12px;
+    padding:9px 14px;
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:6px;
     font-weight:800;
+    font-size:.85rem;
     flex-shrink:0;
 }
 
 .cart-count{
     background:var(--secondary);
     color:#111;
-    min-width:24px;
-    height:24px;
+    min-width:22px;
+    height:22px;
     border-radius:50%;
     display:grid;
     place-items:center;
-    font-size:.8rem;
+    font-size:.7rem;
+    font-weight:900;
 }
 
 /* =========================
@@ -202,31 +214,38 @@ header{
 .hamburger{
     display:none;
     flex-direction:column;
-    gap:5px;
+    gap:4px;
     background:none;
     border:0;
-    padding:8px;
+    padding:6px;
     cursor:pointer;
+    border-radius:8px;
+    transition:background .2s;
+}
+
+.hamburger:hover{
+    background:#f0f0f0;
 }
 
 .hamburger span{
-    width:28px;
+    width:26px;
     height:3px;
     background:var(--dark);
     border-radius:3px;
-    transition:.3s;
+    transition:.3s ease;
 }
 
 .hamburger.active span:nth-child(1){
-    transform:rotate(45deg) translate(6px,6px);
+    transform:rotate(45deg) translate(5px,5px);
 }
 
 .hamburger.active span:nth-child(2){
     opacity:0;
+    transform:scaleX(0);
 }
 
 .hamburger.active span:nth-child(3){
-    transform:rotate(-45deg) translate(6px,-6px);
+    transform:rotate(-45deg) translate(5px,-5px);
 }
 
 .mobile-menu{
@@ -234,8 +253,8 @@ header{
     flex-direction:column;
     background:white;
     border-top:1px solid var(--border);
-    padding:20px 0;
-    gap:12px;
+    padding:16px 0;
+    gap:4px;
 }
 
 .mobile-menu.open{
@@ -246,25 +265,44 @@ header{
     text-decoration:none;
     color:var(--dark);
     font-weight:700;
-    font-size:1rem;
-    padding:8px 0;
-    border-bottom:1px solid #f5f5f5;
+    font-size:.95rem;
+    padding:10px 20px;
+    border-radius:10px;
+    transition:background .2s;
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
 .mobile-menu a:hover{
+    background:#f5f5f5;
     color:var(--primary);
 }
 
 .mobile-menu .highlight-link{
     color:var(--primary);
+    background:#fff0eb;
+}
+
+.mobile-menu .highlight-link:hover{
+    background:var(--primary);
+    color:white;
+}
+
+.mobile-menu .cart-mobile{
+    color:var(--primary);
+    font-weight:900;
+    border-top:1px solid var(--border);
+    margin-top:8px;
+    padding-top:12px;
 }
 
 /* =========================
-   HERO - CENTRADO CON LOGO GRANDE Y NEÓN
+   HERO - LOGO GIGANTE
 ========================= */
 
 .hero{
-    min-height:650px;
+    min-height:100vh;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -281,35 +319,36 @@ header{
 }
 
 .hero-content{
-    max-width:780px;
+    max-width:850px;
     color:white;
-    padding:80px 20px;
+    padding:60px 20px 40px;
     display:flex;
     flex-direction:column;
     align-items:center;
 }
 
 .hero-logo-img{
-    width:260px;
+    width:380px;
+    max-width:85%;
     height:auto;
-    max-width:90%;
     display:block;
-    margin-bottom:25px;
-    filter:drop-shadow(0 0 20px rgba(214,40,40,.4)) drop-shadow(0 0 60px rgba(214,40,40,.2));
-    animation: neonPulse 2.5s ease-in-out infinite;
-    transition:filter .3s ease;
+    margin-bottom:20px;
+    filter:drop-shadow(0 0 25px rgba(214,40,40,.5)) drop-shadow(0 0 70px rgba(214,40,40,.25));
+    animation:neonPulse 2.8s ease-in-out infinite;
+    transition:filter .4s ease;
 }
 
 .hero-logo-img:hover{
-    filter:drop-shadow(0 0 30px rgba(214,40,40,.7)) drop-shadow(0 0 80px rgba(214,40,40,.4));
+    filter:drop-shadow(0 0 40px rgba(214,40,40,.8)) drop-shadow(0 0 100px rgba(214,40,40,.4));
+    transform:scale(1.02);
 }
 
 @keyframes neonPulse{
     0%, 100%{
-        filter:drop-shadow(0 0 20px rgba(214,40,40,.4)) drop-shadow(0 0 60px rgba(214,40,40,.15));
+        filter:drop-shadow(0 0 25px rgba(214,40,40,.5)) drop-shadow(0 0 70px rgba(214,40,40,.2));
     }
     50%{
-        filter:drop-shadow(0 0 35px rgba(214,40,40,.7)) drop-shadow(0 0 80px rgba(214,40,40,.3));
+        filter:drop-shadow(0 0 45px rgba(214,40,40,.8)) drop-shadow(0 0 100px rgba(214,40,40,.35));
     }
 }
 
@@ -319,11 +358,11 @@ header{
     gap:10px;
     background:rgba(37,211,102,.2);
     border:1px solid rgba(37,211,102,.4);
-    padding:10px 22px;
+    padding:10px 24px;
     border-radius:100px;
     font-size:.85rem;
     font-weight:700;
-    margin-bottom:20px;
+    margin-bottom:18px;
     backdrop-filter:blur(4px);
     color:var(--secondary);
 }
@@ -336,20 +375,20 @@ header{
     display:inline-flex;
     align-items:center;
     gap:7px;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.2);
-    padding:8px 18px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.15);
+    padding:7px 16px;
     border-radius:100px;
-    font-size:.9rem;
+    font-size:.85rem;
     font-weight:700;
-    margin-bottom:20px;
+    margin-bottom:18px;
     backdrop-filter:blur(4px);
 }
 
 .hero h1{
-    font-size:clamp(2.8rem,7vw,5.2rem);
+    font-size:clamp(2.6rem,7vw,4.8rem);
     line-height:1.02;
-    margin-bottom:15px;
+    margin-bottom:14px;
     letter-spacing:-2px;
 }
 
@@ -358,19 +397,19 @@ header{
 }
 
 .hero p{
-    font-size:1.2rem;
-    max-width:600px;
-    color:#f3f3f3;
-    margin-bottom:10px;
+    font-size:1.15rem;
+    max-width:580px;
+    color:#f0f0f0;
+    margin-bottom:8px;
 }
 
 .hero p.delivery-text{
-    font-size:1rem;
+    font-size:.95rem;
     color:#ffe0b0;
     background:rgba(0,0,0,.3);
-    padding:12px 24px;
+    padding:10px 22px;
     border-radius:12px;
-    margin-bottom:30px;
+    margin-bottom:28px;
     backdrop-filter:blur(4px);
     border:1px solid rgba(255,255,255,.08);
 }
@@ -378,21 +417,22 @@ header{
 .hero-buttons{
     display:flex;
     flex-wrap:wrap;
-    gap:15px;
+    gap:12px;
     justify-content:center;
 }
 
 .btn{
     border:0;
-    padding:15px 28px;
+    padding:14px 26px;
     border-radius:14px;
     font-weight:900;
     text-decoration:none;
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    gap:9px;
+    gap:8px;
     transition:.2s;
+    font-size:.95rem;
 }
 
 .btn-primary{
@@ -427,6 +467,137 @@ header{
 }
 
 /* =========================
+   CARRUSEL DE OFERTAS
+========================= */
+
+.ofertas{
+    background:var(--primary);
+    padding:40px 0;
+    color:white;
+}
+
+.ofertas .section-head .eyebrow{
+    color:var(--secondary);
+}
+
+.ofertas .section-head h2{
+    color:white;
+}
+
+.ofertas .section-head p{
+    color:#ffd6d6;
+}
+
+.carrusel-container{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    margin-top:25px;
+}
+
+.carrusel-track{
+    display:flex;
+    transition:transform .6s ease;
+    will-change:transform;
+}
+
+.carrusel-slide{
+    min-width:100%;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    align-items:center;
+    background:rgba(255,255,255,.10);
+    border-radius:16px;
+    backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.carrusel-slide .info h3{
+    font-size:1.8rem;
+    margin-bottom:8px;
+    color:var(--secondary);
+}
+
+.carrusel-slide .info p{
+    color:#ffebd6;
+    font-size:1rem;
+}
+
+.carrusel-slide .precio-oferta{
+    font-size:2.2rem;
+    font-weight:900;
+    color:white;
+    text-align:center;
+}
+
+.carrusel-slide .precio-oferta .antes{
+    font-size:1.2rem;
+    text-decoration:line-through;
+    color:#ffb3b3;
+    font-weight:400;
+    display:block;
+}
+
+.carrusel-slide .precio-oferta .ahora{
+    display:block;
+    font-size:2.8rem;
+    color:var(--secondary);
+}
+
+.carrusel-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.4);
+    color:white;
+    border:0;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:1.2rem;
+    z-index:10;
+    cursor:pointer;
+    transition:background .3s;
+    backdrop-filter:blur(4px);
+}
+
+.carrusel-btn:hover{
+    background:rgba(0,0,0,.7);
+}
+
+.carrusel-btn.prev{
+    left:15px;
+}
+
+.carrusel-btn.next{
+    right:15px;
+}
+
+.carrusel-dots{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:18px;
+}
+
+.carrusel-dots span{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:rgba(255,255,255,.3);
+    cursor:pointer;
+    transition:background .3s;
+}
+
+.carrusel-dots span.active{
+    background:var(--secondary);
+    width:30px;
+    border-radius:6px;
+}
+
+/* =========================
    TRUST BAR
 ========================= */
 
@@ -439,7 +610,7 @@ header{
     display:grid;
     grid-template-columns:repeat(4,1fr);
     gap:20px;
-    padding:25px 0;
+    padding:22px 0;
 }
 
 .trust-item{
@@ -449,22 +620,23 @@ header{
 }
 
 .trust-icon{
-    width:45px;
-    height:45px;
-    border-radius:13px;
+    width:42px;
+    height:42px;
+    border-radius:12px;
     background:#fff1dc;
     display:grid;
     place-items:center;
-    font-size:1.3rem;
+    font-size:1.2rem;
 }
 
 .trust-item strong{
     display:block;
     color:var(--dark);
+    font-size:.9rem;
 }
 
 .trust-item span{
-    font-size:.82rem;
+    font-size:.78rem;
     color:#777;
 }
 
@@ -473,13 +645,13 @@ header{
 ========================= */
 
 section{
-    padding:85px 0;
+    padding:75px 0;
 }
 
 .section-head{
     text-align:center;
     max-width:700px;
-    margin:0 auto 45px;
+    margin:0 auto 40px;
 }
 
 .section-head .eyebrow{
@@ -487,15 +659,15 @@ section{
     font-weight:900;
     text-transform:uppercase;
     letter-spacing:1.5px;
-    font-size:.8rem;
-    margin-bottom:8px;
+    font-size:.75rem;
+    margin-bottom:6px;
 }
 
 .section-head h2{
-    font-size:clamp(2rem,4vw,3.2rem);
+    font-size:clamp(1.8rem,4vw,3rem);
     color:var(--dark);
     line-height:1.1;
-    margin-bottom:13px;
+    margin-bottom:10px;
 }
 
 .section-head p{
@@ -514,17 +686,18 @@ section{
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:35px;
+    gap:8px;
+    margin-bottom:30px;
 }
 
 .category-btn{
     border:1px solid var(--border);
     background:white;
     color:var(--dark);
-    padding:10px 17px;
+    padding:8px 15px;
     border-radius:100px;
     font-weight:800;
+    font-size:.85rem;
 }
 
 .category-btn.active,
@@ -541,7 +714,7 @@ section{
 .products-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:25px;
+    gap:22px;
 }
 
 .product-card{
@@ -561,7 +734,7 @@ section{
 }
 
 .product-image{
-    height:220px;
+    height:200px;
     position:relative;
     overflow:hidden;
 }
@@ -579,19 +752,19 @@ section{
 
 .product-tag{
     position:absolute;
-    top:14px;
-    left:14px;
+    top:12px;
+    left:12px;
     background:white;
     color:var(--primary);
-    padding:6px 10px;
-    border-radius:9px;
-    font-size:.75rem;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:.7rem;
     font-weight:900;
     box-shadow:0 5px 15px rgba(0,0,0,.12);
 }
 
 .product-info{
-    padding:20px;
+    padding:18px;
     display:flex;
     flex-direction:column;
     flex:1;
@@ -599,14 +772,14 @@ section{
 
 .product-info h3{
     color:var(--dark);
-    font-size:1.25rem;
-    margin-bottom:7px;
+    font-size:1.1rem;
+    margin-bottom:5px;
 }
 
 .product-info p{
     color:#777;
-    font-size:.9rem;
-    margin-bottom:17px;
+    font-size:.85rem;
+    margin-bottom:14px;
     flex:1;
 }
 
@@ -614,12 +787,12 @@ section{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:10px;
 }
 
 .price{
     color:var(--primary);
-    font-size:1.3rem;
+    font-size:1.2rem;
     font-weight:900;
 }
 
@@ -627,9 +800,10 @@ section{
     border:0;
     background:var(--dark);
     color:white;
-    border-radius:11px;
-    padding:11px 14px;
+    border-radius:10px;
+    padding:9px 12px;
     font-weight:900;
+    font-size:.85rem;
 }
 
 .add-btn:hover{
@@ -647,33 +821,39 @@ section{
 .steps{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:25px;
+    gap:22px;
 }
 
 .step{
     background:white;
     border-radius:20px;
-    padding:30px;
+    padding:28px;
     text-align:center;
     border:1px solid var(--border);
 }
 
 .step-number{
-    width:55px;
-    height:55px;
+    width:50px;
+    height:50px;
     background:var(--primary);
     color:white;
     border-radius:50%;
     display:grid;
     place-items:center;
     font-weight:900;
-    font-size:1.2rem;
-    margin:0 auto 18px;
+    font-size:1.1rem;
+    margin:0 auto 15px;
 }
 
 .step h3{
     color:var(--dark);
-    margin-bottom:8px;
+    margin-bottom:6px;
+    font-size:1.05rem;
+}
+
+.step p{
+    font-size:.9rem;
+    color:#666;
 }
 
 /* =========================
@@ -686,16 +866,16 @@ section{
 
 .zones-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:25px;
-    margin-top:30px;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:22px;
+    margin-top:25px;
 }
 
 .zone-card{
     background:#fafaf8;
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:28px 24px;
+    padding:24px 20px;
     text-align:center;
     transition:.25s;
 }
@@ -706,39 +886,39 @@ section{
 }
 
 .zone-icon{
-    font-size:2.2rem;
-    margin-bottom:10px;
+    font-size:2rem;
+    margin-bottom:8px;
 }
 
 .zone-card h3{
     color:var(--dark);
-    margin-bottom:6px;
-    font-size:1.1rem;
+    margin-bottom:4px;
+    font-size:1rem;
 }
 
 .zone-card .zone-sub{
     color:#888;
-    font-size:.8rem;
+    font-size:.75rem;
     font-weight:700;
     display:block;
-    margin-bottom:14px;
+    margin-bottom:10px;
 }
 
 .zone-card p{
-    font-size:.9rem;
+    font-size:.85rem;
     color:#555;
-    line-height:1.7;
+    line-height:1.6;
 }
 
 .zone-card .zone-tag{
     display:inline-block;
     background:var(--primary);
     color:white;
-    font-size:.7rem;
+    font-size:.65rem;
     font-weight:900;
     padding:3px 12px;
     border-radius:100px;
-    margin-top:12px;
+    margin-top:10px;
 }
 
 .zone-card.consultar .zone-tag{
@@ -756,13 +936,13 @@ section{
 .benefit-layout{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:60px;
+    gap:50px;
     align-items:center;
 }
 
 .benefit-image{
-    min-height:480px;
-    border-radius:28px;
+    min-height:420px;
+    border-radius:24px;
     background:
         linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)),
         url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85")
@@ -771,31 +951,31 @@ section{
 
 .benefit-content h2{
     color:var(--dark);
-    font-size:clamp(2rem,4vw,3rem);
+    font-size:clamp(1.8rem,4vw,2.8rem);
     line-height:1.1;
-    margin-bottom:18px;
+    margin-bottom:15px;
 }
 
 .benefit-content>p{
     color:#777;
-    margin-bottom:25px;
+    margin-bottom:20px;
 }
 
 .benefit-list{
     list-style:none;
     display:grid;
-    gap:15px;
+    gap:12px;
 }
 
 .benefit-list li{
     display:flex;
-    gap:12px;
+    gap:10px;
     align-items:flex-start;
 }
 
 .check{
-    width:27px;
-    height:27px;
+    width:24px;
+    height:24px;
     border-radius:50%;
     background:#e7f8ed;
     color:#159447;
@@ -803,6 +983,46 @@ section{
     place-items:center;
     flex:none;
     font-weight:900;
+    font-size:.8rem;
+}
+
+/* =========================
+   NEGOCIOS
+========================= */
+
+.negocios-section{
+    background:#fff0eb;
+}
+
+.negocios-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:18px;
+    margin-top:25px;
+}
+
+.negocio-card{
+    background:white;
+    padding:25px 20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.negocio-card .icon{
+    font-size:2.2rem;
+    margin-bottom:8px;
+}
+
+.negocio-card h3{
+    color:var(--dark);
+    font-size:.95rem;
+    margin-bottom:4px;
+}
+
+.negocio-card p{
+    font-size:.8rem;
+    color:#777;
 }
 
 /* =========================
@@ -810,7 +1030,7 @@ section{
 ========================= */
 
 .cta{
-    padding:70px 0;
+    padding:60px 0;
 }
 
 .cta-box{
@@ -819,21 +1039,21 @@ section{
         url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80")
         center/cover;
     color:white;
-    border-radius:30px;
-    padding:65px 40px;
+    border-radius:28px;
+    padding:55px 35px;
     text-align:center;
     box-shadow:var(--shadow);
 }
 
 .cta-box h2{
-    font-size:clamp(2rem,4vw,3.5rem);
+    font-size:clamp(1.8rem,4vw,3.2rem);
     line-height:1.05;
-    margin-bottom:15px;
+    margin-bottom:12px;
 }
 
 .cta-box p{
-    max-width:600px;
-    margin:0 auto 25px;
+    max-width:550px;
+    margin:0 auto 22px;
     color:#ffeaea;
 }
 
@@ -844,44 +1064,46 @@ section{
 footer{
     background:var(--dark);
     color:#aaa;
-    padding:45px 0 25px;
+    padding:40px 0 20px;
 }
 
 .footer-grid{
     display:grid;
     grid-template-columns:2fr 1fr 1fr;
-    gap:40px;
-    padding-bottom:30px;
+    gap:35px;
+    padding-bottom:25px;
 }
 
 .footer-brand{
     display:flex;
     align-items:center;
-    gap:12px;
-    margin-bottom:10px;
+    gap:10px;
+    margin-bottom:8px;
 }
 
 .footer-logo-img{
-    width:44px;
-    height:44px;
-    border-radius:12px;
+    width:40px;
+    height:40px;
+    border-radius:10px;
     object-fit:contain;
 }
 
 footer h3{
     color:white;
-    margin-bottom:12px;
+    margin-bottom:10px;
+    font-size:1rem;
 }
 
 footer p{
-    font-size:.9rem;
+    font-size:.85rem;
 }
 
 footer a{
     color:#aaa;
     text-decoration:none;
     display:block;
-    margin-bottom:7px;
+    margin-bottom:5px;
+    font-size:.85rem;
 }
 
 footer a:hover{
@@ -890,13 +1112,42 @@ footer a:hover{
 
 .footer-bottom{
     border-top:1px solid #333;
-    padding-top:20px;
+    padding-top:18px;
     text-align:center;
-    font-size:.8rem;
+    font-size:.75rem;
+}
+
+.footer-bottom .corazon{
+    color:var(--primary);
+    display:inline-block;
+    animation:latido 1.2s ease-in-out infinite;
+}
+
+@keyframes latido{
+    0%, 100%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+}
+
+.creditos{
+    margin-top:6px;
+    font-size:.7rem;
+    color:#666;
+}
+
+.creditos a{
+    color:#888;
+    text-decoration:none;
+    font-weight:700;
+    transition:color .3s;
+    display:inline-block;
+}
+
+.creditos a:hover{
+    color:var(--secondary);
 }
 
 /* =========================
-   BOTONES FLOTANTES - OCULTOS AL LLEGAR AL FOOTER
+   BOTONES FLOTANTES
 ========================= */
 
 .whatsapp{
@@ -904,8 +1155,8 @@ footer a:hover{
     right:20px;
     bottom:20px;
     z-index:1500;
-    width:60px;
-    height:60px;
+    width:56px;
+    height:56px;
     border-radius:50%;
     background:#25d366;
     color:white;
@@ -928,24 +1179,24 @@ footer a:hover{
 }
 
 .whatsapp:hover{
-    transform:scale(1.1) rotate(-5deg);
+    transform:scale(1.1);
     box-shadow:0 8px 40px rgba(37,211,102,.6);
 }
 
 .whatsapp svg{
-    width:34px;
-    height:34px;
+    width:30px;
+    height:30px;
     fill:white;
 }
 
 .whatsapp .whatsapp-tooltip{
     position:absolute;
-    right:70px;
+    right:68px;
     background:#1c1c1c;
     color:white;
-    padding:8px 16px;
-    border-radius:10px;
-    font-size:.75rem;
+    padding:6px 14px;
+    border-radius:8px;
+    font-size:.7rem;
     font-weight:700;
     white-space:nowrap;
     opacity:0;
@@ -991,7 +1242,7 @@ footer a:hover{
     position:absolute;
     right:0;
     top:0;
-    width:min(460px,100%);
+    width:min(440px,100%);
     height:100%;
     background:white;
     display:flex;
@@ -1005,7 +1256,7 @@ footer a:hover{
 }
 
 .cart-header{
-    padding:20px;
+    padding:18px 20px;
     border-bottom:1px solid var(--border);
     display:flex;
     justify-content:space-between;
@@ -1014,100 +1265,103 @@ footer a:hover{
 
 .cart-header h2{
     color:var(--dark);
+    font-size:1.2rem;
 }
 
 .close-cart{
     border:0;
     background:#f2f2f2;
-    width:38px;
-    height:38px;
-    border-radius:10px;
-    font-size:1.2rem;
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    font-size:1.1rem;
 }
 
 .cart-items{
     flex:1;
     overflow:auto;
-    padding:20px;
+    padding:18px;
 }
 
 .empty-cart{
     text-align:center;
-    padding:70px 20px;
+    padding:60px 20px;
     color:#888;
 }
 
 .empty-cart-icon{
-    font-size:3rem;
-    margin-bottom:10px;
+    font-size:2.8rem;
+    margin-bottom:8px;
 }
 
 .cart-item{
     display:grid;
-    grid-template-columns:70px 1fr auto;
-    gap:12px;
+    grid-template-columns:60px 1fr auto;
+    gap:10px;
     align-items:center;
-    padding:13px 0;
+    padding:12px 0;
     border-bottom:1px solid #eee;
 }
 
 .cart-item img{
-    width:70px;
-    height:65px;
-    border-radius:10px;
+    width:60px;
+    height:56px;
+    border-radius:8px;
     object-fit:cover;
 }
 
 .cart-item h4{
     color:var(--dark);
-    font-size:.95rem;
+    font-size:.9rem;
 }
 
 .cart-item-price{
     color:var(--primary);
     font-weight:900;
-    font-size:.85rem;
+    font-size:.8rem;
 }
 
 .quantity{
     display:flex;
     align-items:center;
-    gap:7px;
-    margin-top:7px;
+    gap:6px;
+    margin-top:5px;
 }
 
 .quantity button{
-    width:25px;
-    height:25px;
+    width:22px;
+    height:22px;
     border:1px solid #ddd;
     background:white;
-    border-radius:7px;
+    border-radius:6px;
+    font-size:.9rem;
 }
 
 .quantity span{
-    min-width:20px;
+    min-width:18px;
     text-align:center;
     font-weight:800;
+    font-size:.9rem;
 }
 
 .remove{
     border:0;
     background:none;
     color:#aaa;
-    font-size:.8rem;
-    margin-top:4px;
+    font-size:.75rem;
+    margin-top:3px;
 }
 
 .cart-footer{
     border-top:1px solid var(--border);
-    padding:20px;
+    padding:18px 20px;
 }
 
 .total-row{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:15px;
+    margin-bottom:12px;
 }
 
 .total-row span{
@@ -1116,7 +1370,7 @@ footer a:hover{
 
 .total-row strong{
     color:var(--dark);
-    font-size:1.5rem;
+    font-size:1.3rem;
 }
 
 .checkout-btn{
@@ -1124,10 +1378,10 @@ footer a:hover{
     border:0;
     background:var(--green);
     color:white;
-    padding:15px;
-    border-radius:13px;
+    padding:14px;
+    border-radius:12px;
     font-weight:900;
-    font-size:1rem;
+    font-size:.95rem;
 }
 
 .checkout-btn:disabled{
@@ -1159,36 +1413,37 @@ footer a:hover{
 }
 
 .modal-box{
-    width:min(560px,100%);
+    width:min(520px,100%);
     max-height:90vh;
     overflow:auto;
     background:white;
-    border-radius:24px;
-    padding:28px;
+    border-radius:22px;
+    padding:25px;
     position:relative;
 }
 
 .modal-box h2{
     color:var(--dark);
-    margin-bottom:5px;
+    font-size:1.3rem;
+    margin-bottom:3px;
 }
 
 .modal-subtitle{
     color:#777;
-    margin-bottom:22px;
-    font-size:.9rem;
+    margin-bottom:18px;
+    font-size:.85rem;
 }
 
 .form-group{
-    margin-bottom:15px;
+    margin-bottom:13px;
 }
 
 .form-group label{
     display:block;
     font-weight:800;
     color:var(--dark);
-    margin-bottom:6px;
-    font-size:.9rem;
+    margin-bottom:4px;
+    font-size:.85rem;
 }
 
 .form-group input,
@@ -1196,9 +1451,10 @@ footer a:hover{
 .form-group select{
     width:100%;
     border:1px solid #ddd;
-    border-radius:11px;
-    padding:12px 13px;
+    border-radius:10px;
+    padding:10px 12px;
     outline:none;
+    font-size:.9rem;
 }
 
 .form-group input:focus,
@@ -1215,44 +1471,92 @@ footer a:hover{
 
 .close-modal{
     position:absolute;
-    right:18px;
-    top:18px;
-    width:38px;
-    height:38px;
+    right:16px;
+    top:16px;
+    width:34px;
+    height:34px;
     border:0;
     background:#f1f1f1;
-    border-radius:10px;
+    border-radius:8px;
+    font-size:1rem;
 }
 
 .order-summary{
     background:#fff7eb;
     border:1px solid var(--border);
-    padding:15px;
-    border-radius:13px;
-    margin:20px 0;
+    padding:14px;
+    border-radius:12px;
+    margin:16px 0;
 }
 
 .order-summary h3{
     color:var(--dark);
-    font-size:1rem;
-    margin-bottom:10px;
+    font-size:.95rem;
+    margin-bottom:8px;
 }
 
 .summary-line{
     display:flex;
     justify-content:space-between;
-    gap:15px;
-    font-size:.88rem;
-    margin-bottom:5px;
+    gap:12px;
+    font-size:.82rem;
+    margin-bottom:4px;
 }
 
 .summary-total{
     border-top:1px solid #e4d5bf;
-    margin-top:10px;
-    padding-top:10px;
+    margin-top:8px;
+    padding-top:8px;
     display:flex;
     justify-content:space-between;
     font-weight:900;
+}
+
+.checkbox-group{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:10px 0 8px;
+    padding:12px 14px;
+    background:#f8f8f8;
+    border-radius:10px;
+    border:1px solid #eee;
+}
+
+.checkbox-group input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    margin-top:2px;
+    accent-color:var(--primary);
+    flex-shrink:0;
+}
+
+.checkbox-group label{
+    font-weight:600;
+    font-size:.9rem;
+    color:var(--dark);
+    cursor:pointer;
+}
+
+.checkbox-group .sub-text{
+    display:block;
+    font-weight:400;
+    font-size:.8rem;
+    color:#888;
+}
+
+.info-box{
+    background:#e8f5e9;
+    border:1px solid #a5d6a7;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:8px 0 12px;
+    font-size:.8rem;
+    color:#2e7d32;
+}
+
+.info-box .icon{
+    margin-right:6px;
 }
 
 .send-order{
@@ -1260,16 +1564,22 @@ footer a:hover{
     border:0;
     background:var(--green);
     color:white;
-    padding:15px;
-    border-radius:13px;
+    padding:14px;
+    border-radius:12px;
     font-weight:900;
+    font-size:.95rem;
+    transition:background .2s;
+}
+
+.send-order:hover{
+    background:#1da85a;
 }
 
 /* =========================
    MOBILE
 ========================= */
 
-@media(max-width:900px){
+@media(max-width:992px){
 
     .nav-links{
         display:none;
@@ -1281,11 +1591,6 @@ footer a:hover{
 
     .mobile-menu{
         display:none;
-        flex-direction:column;
-        background:white;
-        border-top:1px solid var(--border);
-        padding:20px 0;
-        gap:12px;
     }
 
     .mobile-menu.open{
@@ -1306,7 +1611,7 @@ footer a:hover{
     }
 
     .benefit-image{
-        min-height:350px;
+        min-height:320px;
     }
 
     .footer-grid{
@@ -1319,7 +1624,7 @@ footer a:hover{
 
     .header-top span{
         display:inline;
-        margin:0 6px;
+        margin:0 5px;
     }
 
     .header-top .hide-mobile{
@@ -1327,65 +1632,86 @@ footer a:hover{
     }
 
     .logo-brand{
-        font-size:1.1rem;
+        font-size:1rem;
     }
 
     .logo-sub{
-        font-size:.6rem;
+        font-size:.55rem;
+    }
+
+    .hero-logo-img{
+        width:300px;
+    }
+
+    .carrusel-slide{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:25px;
+    }
+
+    .carrusel-slide .precio-oferta .ahora{
+        font-size:2.2rem;
     }
 }
 
 @media(max-width:600px){
 
     section{
-        padding:65px 0;
+        padding:55px 0;
     }
 
     .hero{
-        min-height:600px;
+        min-height:100vh;
         background-position:center;
     }
 
     .hero-content{
-        padding:50px 15px;
+        padding:40px 15px 30px;
     }
 
     .hero-logo-img{
-        width:200px;
+        width:260px;
+        max-width:90%;
     }
 
     .hero h1{
         letter-spacing:-1px;
-        font-size:clamp(2.2rem,10vw,3.2rem);
+        font-size:clamp(2rem,9vw,2.8rem);
     }
 
     .hero p{
-        font-size:1rem;
+        font-size:.95rem;
     }
 
     .hero p.delivery-text{
-        font-size:.85rem;
-        padding:10px 16px;
+        font-size:.8rem;
+        padding:8px 14px;
     }
 
     .hero-buttons{
         flex-direction:column;
         align-items:center;
+        width:100%;
     }
 
     .hero-buttons .btn{
         width:100%;
-        max-width:300px;
+        max-width:280px;
+        font-size:.9rem;
+        padding:13px 20px;
     }
 
     .hero-delivery-badge{
-        font-size:.75rem;
-        padding:8px 16px;
+        font-size:.7rem;
+        padding:6px 14px;
+        flex-wrap:wrap;
+        justify-content:center;
     }
 
     .trust-grid{
         grid-template-columns:1fr 1fr;
-        gap:14px;
+        gap:12px;
+        padding:18px 0;
     }
 
     .trust-item{
@@ -1394,7 +1720,18 @@ footer a:hover{
 
     .trust-item span{
         display:block;
-        line-height:1.3;
+        line-height:1.2;
+        font-size:.7rem;
+    }
+
+    .trust-item strong{
+        font-size:.8rem;
+    }
+
+    .trust-icon{
+        width:36px;
+        height:36px;
+        font-size:1rem;
     }
 
     .products-grid{
@@ -1402,7 +1739,7 @@ footer a:hover{
     }
 
     .product-image{
-        height:230px;
+        height:190px;
     }
 
     .steps{
@@ -1410,20 +1747,22 @@ footer a:hover{
     }
 
     .benefit-image{
-        min-height:300px;
+        min-height:240px;
     }
 
     .cta-box{
-        padding:50px 22px;
-        border-radius:22px;
+        padding:40px 18px;
+        border-radius:20px;
     }
 
     .footer-grid{
         grid-template-columns:1fr;
+        gap:25px;
     }
 
     .cart-button{
-        padding:10px 12px;
+        padding:8px 10px;
+        font-size:.75rem;
     }
 
     .cart-button span:not(.cart-count){
@@ -1435,15 +1774,15 @@ footer a:hover{
     }
 
     .whatsapp{
-        width:50px;
-        height:50px;
-        right:12px;
-        bottom:12px;
+        width:48px;
+        height:48px;
+        right:10px;
+        bottom:10px;
     }
 
     .whatsapp svg{
-        width:28px;
-        height:28px;
+        width:26px;
+        height:26px;
     }
 
     .whatsapp .whatsapp-tooltip{
@@ -1451,25 +1790,72 @@ footer a:hover{
     }
 
     .header-top{
-        font-size:.7rem;
+        font-size:.6rem;
         padding:4px 0;
     }
 
-    .header-top .hide-mobile{
-        display:none;
-    }
-
     .logo-img{
-        width:38px;
-        height:38px;
+        width:34px;
+        height:34px;
     }
 
     .logo-brand{
-        font-size:.95rem;
+        font-size:.85rem;
     }
 
     .logo-sub{
-        font-size:.55rem;
+        font-size:.5rem;
+    }
+
+    .nav{
+        min-height:54px;
+        padding:4px 0;
+    }
+
+    .hamburger span{
+        width:22px;
+        height:2.5px;
+    }
+
+    .mobile-menu a{
+        font-size:.85rem;
+        padding:8px 16px;
+    }
+
+    .negocios-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .zone-card{
+        padding:20px 16px;
+    }
+
+    .zone-card p{
+        font-size:.8rem;
+    }
+
+    .carrusel-slide .info h3{
+        font-size:1.3rem;
+    }
+
+    .carrusel-slide .precio-oferta{
+        font-size:1.6rem;
+    }
+
+    .carrusel-slide .precio-oferta .ahora{
+        font-size:2rem;
+    }
+
+    .carrusel-btn{
+        width:32px;
+        height:32px;
+        font-size:.9rem;
+    }
+}
+
+@media(max-width:400px){
+    .hero-logo-img{
+        width:200px;
     }
 }
 </style>
@@ -1477,18 +1863,17 @@ footer a:hover{
 
 <body>
 
-<!-- HEADER - MÁS COMPLETO -->
+<!-- HEADER -->
 <header>
 
-    <!-- Barra superior -->
     <div class="header-top">
         <span class="emoji">🚚</span>
-        <span><strong>Envíos a domicilio</strong></span>
+        <span><strong>Envíos Lunes a Sábado</strong></span>
         <span class="hide-mobile">|</span>
-        <span class="hide-mobile">📦 Coordinamos día y horario</span>
+        <span class="hide-mobile">🕐 9 a 18 hs</span>
         <span class="hide-mobile">|</span>
         <span class="emoji">🏪</span>
-        <span class="hide-mobile">Ventas a negocios y almacenes</span>
+        <span class="hide-mobile">Ventas a negocios</span>
     </div>
 
     <div class="container nav">
@@ -1503,42 +1888,42 @@ footer a:hover{
 
         <nav class="nav-links">
             <a href="#productos">Productos</a>
+            <a href="#ofertas">Ofertas</a>
             <a href="#como-funciona">Cómo pedir</a>
-            <a href="#zonas">Zonas de entrega</a>
-            <a href="#nosotros">Nosotros</a>
+            <a href="#zonas">Zonas</a>
             <a href="#negocios" class="highlight-link">🏪 Negocios</a>
         </nav>
 
-        <button class="cart-button" onclick="openCart()">
-            🛒 <span>Pedido</span>
-            <span class="cart-count" id="cartCount">0</span>
-        </button>
+        <div class="nav-right">
+            <button class="cart-button" onclick="openCart()">
+                🛒 <span>Pedido</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
 
-        <!-- Botón hamburguesa -->
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
     </div>
 
-    <!-- Menú móvil -->
     <div class="mobile-menu" id="mobileMenu">
-        <div class="container">
+        <div class="container" style="display:flex;flex-direction:column;gap:2px;">
             <a href="#productos">🍕 Productos</a>
+            <a href="#ofertas">🔥 Ofertas</a>
             <a href="#como-funciona">📋 Cómo pedir</a>
             <a href="#zonas">📍 Zonas de entrega</a>
-            <a href="#nosotros">👨‍🍳 Nosotros</a>
             <a href="#negocios" class="highlight-link">🏪 Ventas a negocios</a>
-            <a href="#" onclick="openCart();return false;" style="color:var(--primary);font-weight:900;">🛒 Ver mi pedido</a>
+            <a href="#" class="cart-mobile" onclick="openCart();return false;">🛒 Mi pedido</a>
         </div>
     </div>
 
 </header>
 
 
-<!-- HERO - CENTRADO CON LOGO GRANDE Y NEÓN -->
+<!-- HERO -->
 <section class="hero">
 
     <div class="hero-content">
@@ -1547,7 +1932,7 @@ footer a:hover{
 
         <div class="hero-delivery-badge">
             <span class="icon">🚚</span>
-            <span><strong>¡Hacemos envíos!</strong> Quedate en casa, pedí por la web, nosotros te lo llevamos</span>
+            <span><strong>Envíos Lunes a Sábado</strong> · 9 a 18 hs</span>
         </div>
 
         <div class="badge">
@@ -1561,12 +1946,11 @@ footer a:hover{
 
         <p>
             Pizzas, empanadas, milanesas, arrollados y tartas
-            preparadas con mucho sabor para que tengas siempre
-            algo rico y práctico para cocinar.
+            preparadas con mucho sabor.
         </p>
 
         <p class="delivery-text">
-            🚚 <strong>Coordinamos día y horario de entrega según tu zona</strong> — ¡podemos entregar en el día!
+            🚀 <strong>Coordinamos día y horario según tu zona</strong> — ¡podemos entregar en el día!
         </p>
 
         <div class="hero-buttons">
@@ -1580,8 +1964,89 @@ footer a:hover{
             </a>
 
             <a href="#negocios" class="btn btn-outline">
-                🏪 Ventas a negocios
+                🏪 Negocios
             </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CARRUSEL DE OFERTAS -->
+<section class="ofertas" id="ofertas">
+
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">🔥 Ofertas especiales</div>
+            <h2>Ofertas de la semana</h2>
+            <p>Aprovechá estas promociones por tiempo limitado</p>
+        </div>
+
+        <div class="carrusel-container">
+
+            <button class="carrusel-btn prev" onclick="carruselAnterior()">‹</button>
+            <button class="carrusel-btn next" onclick="carruselSiguiente()">›</button>
+
+            <div class="carrusel-track" id="carruselTrack">
+
+                <div class="carrusel-slide">
+                    <div class="info">
+                        <h3>🔥 Pizza + Empanadas</h3>
+                        <p>Llevate una pizza de mozzarella + 12 empanadas a elección</p>
+                        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍕 Pizza</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥟 12 Empanadas</span>
+                        </div>
+                    </div>
+                    <div class="precio-oferta">
+                        <span class="antes">$15.000</span>
+                        <span class="ahora">$12.500</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
+                    </div>
+                </div>
+
+                <div class="carrusel-slide">
+                    <div class="info">
+                        <h3>🍗 Milanesas + Arrollado</h3>
+                        <p>6 milanesas de pollo + 1 arrollado de pollo</p>
+                        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍗 6 Milanesas</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥘 Arrollado</span>
+                        </div>
+                    </div>
+                    <div class="precio-oferta">
+                        <span class="antes">$21.000</span>
+                        <span class="ahora">$18.500</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
+                    </div>
+                </div>
+
+                <div class="carrusel-slide">
+                    <div class="info">
+                        <h3>🥧 Combo Tartas</h3>
+                        <p>2 tartas a elección (verduras o pollo)</p>
+                        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥧 Tarta verduras</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥧 Tarta pollo</span>
+                        </div>
+                    </div>
+                    <div class="precio-oferta">
+                        <span class="antes">$17.500</span>
+                        <span class="ahora">$15.000</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="carrusel-dots" id="carruselDots">
+                <span class="active" onclick="irASlide(0)"></span>
+                <span onclick="irASlide(1)"></span>
+                <span onclick="irASlide(2)"></span>
+            </div>
 
         </div>
 
@@ -1615,7 +2080,7 @@ footer a:hover{
             <div class="trust-icon">🚚</div>
             <div>
                 <strong>Envíos a domicilio</strong>
-                <span>Coordinamos día y horario</span>
+                <span>Lunes a Sábado 9-18hs</span>
             </div>
         </div>
 
@@ -1623,7 +2088,7 @@ footer a:hover{
             <div class="trust-icon">📲</div>
             <div>
                 <strong>Pedido fácil</strong>
-                <span>Pedís directamente por WhatsApp</span>
+                <span>Por WhatsApp</span>
             </div>
         </div>
 
@@ -1632,7 +2097,7 @@ footer a:hover{
 </div>
 
 
-<!-- PRODUCTS -->
+<!-- PRODUCTOS -->
 <section class="categories" id="productos">
 
     <div class="container">
@@ -1641,389 +2106,143 @@ footer a:hover{
 
             <div class="eyebrow">Nuestro menú</div>
 
-            <h2>
-                Elegí tus favoritos
-            </h2>
+            <h2>Elegí tus favoritos</h2>
 
-            <p>
-                Armá tu pedido seleccionando los productos y las cantidades
-                que querés llevar.
-            </p>
+            <p>Seleccioná los productos y cantidades que querés llevar.</p>
 
         </div>
-
 
         <div class="category-buttons">
 
-            <button class="category-btn active" onclick="filterProducts('todos',this)">
-                Todos
-            </button>
-
-            <button class="category-btn" onclick="filterProducts('pizzas',this)">
-                🍕 Pizzas
-            </button>
-
-            <button class="category-btn" onclick="filterProducts('empanadas',this)">
-                🥟 Empanadas
-            </button>
-
-            <button class="category-btn" onclick="filterProducts('milanesas',this)">
-                🍗 Milanesas
-            </button>
-
-            <button class="category-btn" onclick="filterProducts('otros',this)">
-                🥧 Otros
-            </button>
+            <button class="category-btn active" onclick="filterProducts('todos',this)">Todos</button>
+            <button class="category-btn" onclick="filterProducts('pizzas',this)">🍕 Pizzas</button>
+            <button class="category-btn" onclick="filterProducts('empanadas',this)">🥟 Empanadas</button>
+            <button class="category-btn" onclick="filterProducts('milanesas',this)">🍗 Milanesas</button>
+            <button class="category-btn" onclick="filterProducts('otros',this)">🥧 Otros</button>
 
         </div>
 
-
         <div class="products-grid" id="productsGrid">
 
-
-            <!-- PIZZA -->
             <article class="product-card" data-category="pizzas">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezada
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
-                        alt="Pizza de mozzarella"
-                    >
-
+                    <span class="product-tag">❄️ Freezada</span>
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85" alt="Pizza de mozzarella">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Pizza de mozzarella</h3>
-
-                    <p>
-                        Pizza casera de mozzarella, preparada para
-                        llevar directamente al horno.
-                    </p>
-
+                    <p>Pizza casera lista para llevar al horno.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $8.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(1)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$8.000</span>
+                        <button class="add-btn" onclick="addToCart(1)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- EMPANADAS POLLO -->
             <article class="product-card" data-category="empanadas">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezadas
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
-                        alt="Empanadas de pollo"
-                    >
-
+                    <span class="product-tag">❄️ Freezadas</span>
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Empanadas de pollo">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Empanadas de pollo</h3>
-
-                    <p>
-                        Empanadas caseras rellenas de pollo.
-                        Ideales para tener siempre listas en el freezer.
-                    </p>
-
+                    <p>Rellenas de pollo, listas para freír u hornear.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $7.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(2)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$7.000</span>
+                        <button class="add-btn" onclick="addToCart(2)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- EMPANADAS CARNE -->
             <article class="product-card" data-category="empanadas">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezadas
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
-                        alt="Empanadas de carne"
-                    >
-
+                    <span class="product-tag">❄️ Freezadas</span>
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85" alt="Empanadas de carne">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Empanadas de carne</h3>
-
-                    <p>
-                        Empanadas caseras de carne, congeladas
-                        y listas para cocinar.
-                    </p>
-
+                    <p>Clásicas empanadas de carne, congeladas.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $7.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(3)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$7.000</span>
+                        <button class="add-btn" onclick="addToCart(3)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- EMPANADAS JYQ -->
             <article class="product-card" data-category="empanadas">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezadas
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
-                        alt="Empanadas de jamón y queso"
-                    >
-
+                    <span class="product-tag">❄️ Freezadas</span>
+                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85" alt="Empanadas de jamón y queso">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Empanadas de JyQ</h3>
-
-                    <p>
-                        Clásicas empanadas de jamón y queso
-                        preparadas de manera casera.
-                    </p>
-
+                    <p>Jamón y queso, las favoritas de todos.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $7.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(4)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$7.000</span>
+                        <button class="add-btn" onclick="addToCart(4)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- MILANESAS -->
             <article class="product-card" data-category="milanesas">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        🥩 Frescas
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
-                        alt="Milanesas de pollo"
-                    >
-
+                    <span class="product-tag">🥩 Frescas</span>
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85" alt="Milanesas de pollo">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Milanesas de pollo</h3>
-
-                    <p>
-                        Milanesas frescas de pollo listas para
-                        cocinar y disfrutar.
-                    </p>
-
+                    <p>Frescas, listas para cocinar.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $9.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(5)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$9.000</span>
+                        <button class="add-btn" onclick="addToCart(5)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- ARROLLADO -->
             <article class="product-card" data-category="otros">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezado
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
-                        alt="Arrollado de pollo"
-                    >
-
+                    <span class="product-tag">❄️ Freezado</span>
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Arrollado de pollo">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Arrollado de pollo</h3>
-
-                    <p>
-                        Arrollado de pollo casero, preparado para
-                        conservar en el freezer.
-                    </p>
-
+                    <p>Arrollado casero para conservar en el freezer.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $12.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(6)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$12.000</span>
+                        <button class="add-btn" onclick="addToCart(6)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- TARTA VERDURAS -->
             <article class="product-card" data-category="otros">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezada
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
-                        alt="Tarta de verduras"
-                    >
-
+                    <span class="product-tag">❄️ Freezada</span>
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85" alt="Tarta de verduras">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Tarta de verduras</h3>
-
-                    <p>
-                        Tarta casera de verduras, práctica y
-                        lista para cocinar.
-                    </p>
-
+                    <p>Práctica y lista para cocinar.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $8.500
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(7)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$8.500</span>
+                        <button class="add-btn" onclick="addToCart(7)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
 
-
-            <!-- TARTA POLLO -->
             <article class="product-card" data-category="otros">
-
                 <div class="product-image">
-
-                    <span class="product-tag">
-                        ❄️ Freezada
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
-                        alt="Tarta de pollo"
-                    >
-
+                    <span class="product-tag">❄️ Freezada</span>
+                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85" alt="Tarta de pollo">
                 </div>
-
                 <div class="product-info">
-
                     <h3>Tarta de pollo</h3>
-
-                    <p>
-                        Tarta casera de pollo lista para
-                        conservar y cocinar cuando quieras.
-                    </p>
-
+                    <p>Lista para conservar y cocinar.</p>
                     <div class="product-bottom">
-
-                        <span class="price">
-                            $9.000
-                        </span>
-
-                        <button class="add-btn"
-                            onclick="addToCart(8)">
-                            + Agregar
-                        </button>
-
+                        <span class="price">$9.000</span>
+                        <button class="add-btn" onclick="addToCart(8)">+ Agregar</button>
                     </div>
-
                 </div>
-
             </article>
-
 
         </div>
 
@@ -2032,7 +2251,7 @@ footer a:hover{
 </section>
 
 
-<!-- HOW -->
+<!-- CÓMO PEDIR -->
 <section class="how" id="como-funciona">
 
     <div class="container">
@@ -2040,59 +2259,29 @@ footer a:hover{
         <div class="section-head">
 
             <div class="eyebrow">Así de fácil</div>
-
-            <h2>
-                Hacé tu pedido en minutos
-            </h2>
-
-            <p>
-                No necesitás registrarte ni completar formularios eternos.
-            </p>
+            <h2>Hacé tu pedido en minutos</h2>
+            <p>No necesitás registrarte ni completar formularios eternos.</p>
 
         </div>
-
 
         <div class="steps">
 
             <div class="step">
-
                 <div class="step-number">1</div>
-
                 <h3>Elegí</h3>
-
-                <p>
-                    Seleccioná los productos que querés
-                    y agregalos a tu pedido.
-                </p>
-
+                <p>Seleccioná los productos que querés y agregalos a tu pedido.</p>
             </div>
 
-
             <div class="step">
-
                 <div class="step-number">2</div>
-
                 <h3>Revisá</h3>
-
-                <p>
-                    Abrí tu carrito, revisá las cantidades
-                    y confirmá el total.
-                </p>
-
+                <p>Abri tu carrito, revisá cantidades y confirmá el total.</p>
             </div>
 
-
             <div class="step">
-
                 <div class="step-number">3</div>
-
                 <h3>Mandanos tu pedido</h3>
-
-                <p>
-                    Tocá enviar y el pedido se abrirá
-                    automáticamente en WhatsApp.
-                </p>
-
+                <p>Tocá enviar y el pedido se abrirá automáticamente en WhatsApp.</p>
             </div>
 
         </div>
@@ -2110,15 +2299,8 @@ footer a:hover{
         <div class="section-head">
 
             <div class="eyebrow">¿Dónde entregamos?</div>
-
-            <h2>
-                Zonas de entrega
-            </h2>
-
-            <p>
-                Hacemos entregas en las siguientes localidades.
-                Si no encontrás la tuya, consultanos.
-            </p>
+            <h2>Zonas de entrega</h2>
+            <p>Hacemos entregas en las siguientes localidades. Si no encontrás la tuya, consultanos.</p>
 
         </div>
 
@@ -2128,9 +2310,7 @@ footer a:hover{
                 <div class="zone-icon">📍</div>
                 <h3>Zona 1</h3>
                 <span class="zone-sub">Entrega habitual</span>
-                <p>
-                    José C. Paz · San Miguel · Muñiz · Bella Vista · Grand Bourg · Tortuguitas · Los Polvorines · Villa de Mayo · Pablo Nogués
-                </p>
+                <p>José C. Paz · San Miguel · Muñiz · Bella Vista · Grand Bourg · Tortuguitas · Los Polvorines · Villa de Mayo · Pablo Nogués</p>
                 <span class="zone-tag">✅ Entrega directa</span>
             </div>
 
@@ -2138,19 +2318,15 @@ footer a:hover{
                 <div class="zone-icon">🚗</div>
                 <h3>Zona 2</h3>
                 <span class="zone-sub">Entrega ampliada</span>
-                <p>
-                    Tierras Altas · Adolfo Sourdeaux · Francisco Álvarez · Moreno · La Reja · Trujui · Cuartel V
-                </p>
-                <span class="zone-tag">✅ Entrega con coordinación</span>
+                <p>Tierras Altas · Adolfo Sourdeaux · Francisco Álvarez · Moreno · La Reja · Trujui · Cuartel V</p>
+                <span class="zone-tag">✅ Con coordinación</span>
             </div>
 
             <div class="zone-card consultar">
                 <div class="zone-icon">❓</div>
                 <h3>Zona 3</h3>
                 <span class="zone-sub">Consultar disponibilidad</span>
-                <p>
-                    Del Viso · Manuel Alberti · Pilar y otras localidades cercanas
-                </p>
+                <p>Del Viso · Manuel Alberti · Pilar y otras localidades cercanas</p>
                 <span class="zone-tag">📞 Consultar</span>
             </div>
 
@@ -2161,7 +2337,7 @@ footer a:hover{
 </section>
 
 
-<!-- BENEFITS + NEGOCIOS -->
+<!-- BENEFITS -->
 <section class="benefits" id="nosotros">
 
     <div class="container benefit-layout">
@@ -2170,48 +2346,30 @@ footer a:hover{
 
         <div class="benefit-content">
 
-            <h2>
-                Tener algo rico en el freezer cambia todo.
-            </h2>
+            <h2>Tener algo rico en el freezer cambia todo.</h2>
 
-            <p>
-                Preparamos nuestros productos pensando en quienes
-                quieren comer rico sin tener que cocinar desde cero
-                todos los días.
-            </p>
+            <p>Preparamos nuestros productos pensando en quienes quieren comer rico sin tener que cocinar desde cero todos los días.</p>
 
             <ul class="benefit-list">
 
                 <li>
                     <span class="check">✓</span>
-                    <span>
-                        <strong>Preparaciones caseras</strong><br>
-                        Elaboradas con dedicación.
-                    </span>
+                    <span><strong>Preparaciones caseras</strong><br>Elaboradas con dedicación.</span>
                 </li>
 
                 <li>
                     <span class="check">✓</span>
-                    <span>
-                        <strong>Prácticas</strong><br>
-                        Guardás en el freezer y tenés comida disponible.
-                    </span>
+                    <span><strong>Prácticas</strong><br>Guardás en el freezer y tenés comida disponible.</span>
                 </li>
 
                 <li>
                     <span class="check">✓</span>
-                    <span>
-                        <strong>Variedad</strong><br>
-                        Pizzas, empanadas, milanesas y más.
-                    </span>
+                    <span><strong>Variedad</strong><br>Pizzas, empanadas, milanesas y más.</span>
                 </li>
 
                 <li>
                     <span class="check">✓</span>
-                    <span>
-                        <strong>Pedido simple</strong><br>
-                        Elegís desde la web y recibimos tu pedido por WhatsApp.
-                    </span>
+                    <span><strong>Pedido simple</strong><br>Elegís desde la web y recibimos tu pedido por WhatsApp.</span>
                 </li>
 
             </ul>
@@ -2222,8 +2380,9 @@ footer a:hover{
 
 </section>
 
-<!-- SECCIÓN NEGOCIOS -->
-<section class="how" id="negocios" style="background:#fff0eb;">
+
+<!-- NEGOCIOS -->
+<section class="negocios-section" id="negocios">
 
     <div class="container">
 
@@ -2231,41 +2390,35 @@ footer a:hover{
 
             <div class="eyebrow">🏪 Ventas a negocios</div>
 
-            <h2>
-                Trabajamos con locales, almacenes y kioscos
-            </h2>
+            <h2>Trabajamos con locales, almacenes y kioscos</h2>
 
-            <p>
-                Si tenés un negocio y querés ofrecer nuestros productos,
-                <strong>coordinamos día y horario de entrega</strong> según tu zona.
-                ¡Podemos entregar en el día!
-            </p>
+            <p>Si tenés un negocio y querés ofrecer nuestros productos, <strong>coordinamos día y horario de entrega</strong> según tu zona. ¡Podemos entregar en el día!</p>
 
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center;">
+        <div class="negocios-grid">
 
-            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
-                <div style="font-size:2.5rem;margin-bottom:10px;">🏪</div>
-                <h3 style="color:var(--dark);font-size:1rem;">Locales y almacenes</h3>
-                <p style="font-size:.85rem;color:#777;">Venta mayorista y minorista</p>
+            <div class="negocio-card">
+                <div class="icon">🏪</div>
+                <h3>Locales y almacenes</h3>
+                <p>Venta mayorista y minorista</p>
             </div>
 
-            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
-                <div style="font-size:2.5rem;margin-bottom:10px;">🚚</div>
-                <h3 style="color:var(--dark);font-size:1rem;">Entrega en el día</h3>
-                <p style="font-size:.85rem;color:#777;">Según zona y disponibilidad</p>
+            <div class="negocio-card">
+                <div class="icon">🚚</div>
+                <h3>Entrega en el día</h3>
+                <p>Según zona y disponibilidad</p>
             </div>
 
-            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
-                <div style="font-size:2.5rem;margin-bottom:10px;">📋</div>
-                <h3 style="color:var(--dark);font-size:1rem;">Coordinamos horario</h3>
-                <p style="font-size:.85rem;color:#777;">Día y hora a convenir</p>
+            <div class="negocio-card">
+                <div class="icon">📋</div>
+                <h3>Coordinamos horario</h3>
+                <p>Día y hora a convenir</p>
             </div>
 
         </div>
 
-        <div style="text-align:center;margin-top:30px;">
+        <div style="text-align:center;margin-top:25px;">
             <a href="https://wa.me/5491131566089" target="_blank" class="btn btn-primary" style="background:var(--green);">
                 💬 Consultar para mi negocio
             </a>
@@ -2283,14 +2436,9 @@ footer a:hover{
 
         <div class="cta-box">
 
-            <h2>
-                ¿Qué vas a llevar hoy?
-            </h2>
+            <h2>¿Qué vas a llevar hoy?</h2>
 
-            <p>
-                Armá tu pedido, llená tu freezer y olvidate de pensar
-                qué cocinar la próxima vez.
-            </p>
+            <p>Armá tu pedido, llená tu freezer y olvidate de pensar qué cocinar la próxima vez.</p>
 
             <button class="btn btn-light" onclick="openCart()">
                 🛒 Hacer mi pedido
@@ -2315,44 +2463,40 @@ footer a:hover{
                     <img src="https://iili.io/C637w8u.md.png" alt="Sabores Caseros" class="footer-logo-img">
                     <h3>SABORES CASEROS</h3>
                 </div>
-
-                <p>
-                    Comida casera preparada para que tengas
-                    siempre algo rico y práctico en casa.
-                </p>
-                <p style="margin-top:10px;color:#888;font-size:.85rem;">
-                    🚚 Hacemos envíos a domicilio.<br>
-                    📦 Coordinamos día y horario según tu zona.
+                <p>Comida casera preparada para que tengas siempre algo rico y práctico en casa.</p>
+                <p style="margin-top:8px;color:#888;font-size:.8rem;">
+                    🚚 Envíos Lunes a Sábado · 9 a 18 hs<br>
+                    💳 Transferencia o efectivo al momento de la entrega
                 </p>
             </div>
 
             <div>
                 <h3>Secciones</h3>
-
                 <a href="#productos">Productos</a>
+                <a href="#ofertas">Ofertas</a>
                 <a href="#como-funciona">Cómo pedir</a>
                 <a href="#zonas">Zonas de entrega</a>
-                <a href="#nosotros">Nosotros</a>
-                <a href="#negocios">🏪 Ventas a negocios</a>
+                <a href="#negocios">🏪 Negocios</a>
             </div>
 
             <div>
                 <h3>Contacto</h3>
-
-                <a href="#" onclick="openCart();return false;">
-                    Hacer un pedido
-                </a>
-
-                <a href="https://wa.me/5491131566089"
-                   target="_blank">
-                    WhatsApp
-                </a>
+                <a href="#" onclick="openCart();return false;">Hacer un pedido</a>
+                <a href="https://wa.me/5491131566089" target="_blank">WhatsApp</a>
             </div>
 
         </div>
 
         <div class="footer-bottom">
-            © 2026 SABORES CASEROS · Todos los derechos reservados.
+            <div>
+                © 2026 SABORES CASEROS · Todos los derechos reservados.
+            </div>
+            <div class="creditos">
+                Creado y diseñado por 
+                <a href="https://ciborg347.onrender.com" target="_blank">Ciborg 347</a> 
+                <span class="corazon">❤️</span> 
+                para mis amigos con mucho cariño y dedicación
+            </div>
         </div>
 
     </div>
@@ -2360,13 +2504,8 @@ footer a:hover{
 </footer>
 
 
-<!-- WHATSAPP FLOTANTE OFICIAL -->
-<a
-    class="whatsapp"
-    id="whatsappBtn"
-    href="https://wa.me/5491131566089"
-    target="_blank"
-    aria-label="WhatsApp">
+<!-- WHATSAPP FLOTANTE -->
+<a class="whatsapp" id="whatsappBtn" href="https://wa.me/5491131566089" target="_blank" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -2380,54 +2519,26 @@ footer a:hover{
     <div class="cart-panel">
 
         <div class="cart-header">
-
             <h2>🛒 Mi pedido</h2>
-
-            <button class="close-cart" onclick="closeCart()">
-                ✕
-            </button>
-
+            <button class="close-cart" onclick="closeCart()">✕</button>
         </div>
-
 
         <div class="cart-items" id="cartItems">
-
             <div class="empty-cart">
-
-                <div class="empty-cart-icon">
-                    🛒
-                </div>
-
-                <strong>
-                    Tu pedido está vacío
-                </strong>
-
-                <p>
-                    Agregá algunos productos para comenzar.
-                </p>
-
+                <div class="empty-cart-icon">🛒</div>
+                <strong>Tu pedido está vacío</strong>
+                <p>Agregá algunos productos para comenzar.</p>
             </div>
-
         </div>
-
 
         <div class="cart-footer">
 
             <div class="total-row">
-
                 <span>Total estimado</span>
-
-                <strong id="cartTotal">
-                    $0
-                </strong>
-
+                <strong id="cartTotal">$0</strong>
             </div>
 
-            <button
-                class="checkout-btn"
-                id="checkoutButton"
-                onclick="openOrderModal()"
-                disabled>
+            <button class="checkout-btn" id="checkoutButton" onclick="openOrderModal()" disabled>
                 Continuar pedido →
             </button>
 
@@ -2443,112 +2554,63 @@ footer a:hover{
 
     <div class="modal-box">
 
-        <button class="close-modal" onclick="closeOrderModal()">
-            ✕
-        </button>
+        <button class="close-modal" onclick="closeOrderModal()">✕</button>
 
         <h2>Finalizar pedido</h2>
-
-        <p class="modal-subtitle">
-            Completá tus datos y te llevamos el pedido a WhatsApp.
-        </p>
-
+        <p class="modal-subtitle">Completá tus datos y te llevamos el pedido a WhatsApp.</p>
 
         <div class="form-row">
-
             <div class="form-group">
-
                 <label>Nombre</label>
-
-                <input
-                    type="text"
-                    id="customerName"
-                    placeholder="Tu nombre">
-
+                <input type="text" id="customerName" placeholder="Tu nombre">
             </div>
-
-
             <div class="form-group">
-
                 <label>Teléfono</label>
-
-                <input
-                    type="tel"
-                    id="customerPhone"
-                    placeholder="Tu teléfono">
-
+                <input type="tel" id="customerPhone" placeholder="Tu teléfono">
             </div>
-
         </div>
 
-
         <div class="form-group">
-
             <label>¿Cómo querés recibirlo?</label>
-
             <select id="deliveryMethod">
-
-                <option value="Retiro">
-                    Retiro
-                </option>
-
-                <option value="Envío">
-                    Envío
-                </option>
-
+                <option value="Retiro">Retiro</option>
+                <option value="Envío">Envío</option>
             </select>
-
         </div>
 
-
-        <div class="form-group">
-
+        <div class="form-group" id="addressGroup">
             <label>Dirección</label>
-
-            <input
-                type="text"
-                id="customerAddress"
-                placeholder="Dirección para el envío">
-
+            <input type="text" id="customerAddress" placeholder="Dirección para el envío">
         </div>
 
+        <div class="checkbox-group">
+            <input type="checkbox" id="coordinarEntrega">
+            <label for="coordinarEntrega">
+                📅 Quiero coordinar día y horario de entrega
+                <span class="sub-text">Horarios de entrega: Lunes a Sábado de 9 a 18 hs</span>
+            </label>
+        </div>
+
+        <div class="info-box">
+            <span class="icon">💳</span>
+            <strong>Formas de pago:</strong> Transferencia bancaria o efectivo al momento de la entrega
+        </div>
 
         <div class="form-group">
-
             <label>Comentario</label>
-
-            <textarea
-                id="customerComment"
-                rows="3"
-                placeholder="Algún detalle que quieras indicarnos..."></textarea>
-
+            <textarea id="customerComment" rows="2" placeholder="Algún detalle que quieras indicarnos..."></textarea>
         </div>
-
 
         <div class="order-summary">
-
             <h3>Resumen del pedido</h3>
-
             <div id="modalSummary"></div>
-
             <div class="summary-total">
-
                 <span>Total</span>
-
-                <strong id="modalTotal">
-                    $0
-                </strong>
-
+                <strong id="modalTotal">$0</strong>
             </div>
-
         </div>
 
-
-        <button class="send-order" onclick="sendOrder()">
-
-            💬 Enviar pedido por WhatsApp
-
-        </button>
+        <button class="send-order" onclick="sendOrder()">💬 Enviar pedido por WhatsApp</button>
 
     </div>
 
@@ -2558,10 +2620,50 @@ footer a:hover{
 <script>
 
 /* =========================================
-   CONFIGURACIÓN
+   CARRUSEL DE OFERTAS
 ========================================= */
 
-const WHATSAPP_NUMBER = "5491131566089";
+let slideActual = 0;
+const totalSlides = 3;
+let carruselInterval;
+
+function actualizarCarrusel() {
+    const track = document.getElementById('carruselTrack');
+    track.style.transform = `translateX(-${slideActual * 100}%)`;
+
+    const dots = document.querySelectorAll('.carrusel-dots span');
+    dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === slideActual);
+    });
+}
+
+function carruselSiguiente() {
+    slideActual = (slideActual + 1) % totalSlides;
+    actualizarCarrusel();
+    reiniciarIntervalo();
+}
+
+function carruselAnterior() {
+    slideActual = (slideActual - 1 + totalSlides) % totalSlides;
+    actualizarCarrusel();
+    reiniciarIntervalo();
+}
+
+function irASlide(index) {
+    slideActual = index;
+    actualizarCarrusel();
+    reiniciarIntervalo();
+}
+
+function reiniciarIntervalo() {
+    clearInterval(carruselInterval);
+    carruselInterval = setInterval(carruselSiguiente, 5000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    actualizarCarrusel();
+    carruselInterval = setInterval(carruselSiguiente, 5000);
+});
 
 
 /* =========================================
@@ -2573,12 +2675,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.getElementById('hamburgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    hamburger.addEventListener('click', function() {
+    hamburger.addEventListener('click', function(e) {
+        e.stopPropagation();
         this.classList.toggle('active');
         mobileMenu.classList.toggle('open');
     });
 
-    // Cerrar menú al hacer clic en un enlace
     mobileMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', function() {
             hamburger.classList.remove('active');
@@ -2586,6 +2688,37 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    document.addEventListener('click', function(e) {
+        if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        }
+    });
+
+});
+
+
+/* =========================================
+   MOSTRAR/OCULTAR DIRECCIÓN SEGÚN MÉTODO
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function() {
+    const deliveryMethod = document.getElementById('deliveryMethod');
+    const addressGroup = document.getElementById('addressGroup');
+
+    deliveryMethod.addEventListener('change', function() {
+        if (this.value === 'Envío') {
+            addressGroup.style.display = 'block';
+        } else {
+            addressGroup.style.display = 'none';
+        }
+    });
+
+    if (deliveryMethod.value === 'Envío') {
+        addressGroup.style.display = 'block';
+    } else {
+        addressGroup.style.display = 'none';
+    }
 });
 
 
@@ -2602,13 +2735,9 @@ document.addEventListener('DOMContentLoaded', function() {
         entries.forEach(entry => {
 
             if (entry.isIntersecting) {
-
                 whatsappBtn.classList.add('hidden');
-
             } else {
-
                 whatsappBtn.classList.remove('hidden');
-
             }
 
         });
@@ -2621,9 +2750,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const footer = document.querySelector('footer');
 
     if (footer) {
-
         observer.observe(footer);
-
     }
 
 });
@@ -2640,43 +2767,36 @@ const products = {
         price:8000,
         image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
     },
-
     2:{
         name:"Empanadas de pollo",
         price:7000,
         image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
     },
-
     3:{
         name:"Empanadas de carne",
         price:7000,
         image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
     },
-
     4:{
         name:"Empanadas de JyQ",
         price:7000,
         image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
     },
-
     5:{
         name:"Milanesas de pollo",
         price:9000,
         image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
     },
-
     6:{
         name:"Arrollado de pollo",
         price:12000,
         image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
     },
-
     7:{
         name:"Tarta de verduras",
         price:8500,
         image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
     },
-
     8:{
         name:"Tarta de pollo",
         price:9000,
@@ -2692,64 +2812,37 @@ const products = {
 
 let cart = {};
 
-
-/* AGREGAR */
-
 function addToCart(id){
-
     if(!cart[id]){
         cart[id] = 1;
     }else{
         cart[id]++;
     }
-
     updateCart();
-
     openCart();
-
 }
 
-
-/* RESTAR */
-
 function decrease(id){
-
     if(!cart[id]) return;
-
     cart[id]--;
-
     if(cart[id] <= 0){
         delete cart[id];
     }
-
     updateCart();
-
 }
 
-
-/* AUMENTAR */
-
 function increase(id){
-
     if(!cart[id]){
         cart[id] = 1;
     }else{
         cart[id]++;
     }
-
     updateCart();
-
 }
 
-
-/* ELIMINAR */
-
 function removeFromCart(id){
-
     delete cart[id];
-
     updateCart();
-
 }
 
 
@@ -2759,140 +2852,58 @@ function removeFromCart(id){
 
 function updateCart(){
 
-    const container =
-        document.getElementById("cartItems");
-
-    const countElement =
-        document.getElementById("cartCount");
-
-    const totalElement =
-        document.getElementById("cartTotal");
-
-    const checkout =
-        document.getElementById("checkoutButton");
-
+    const container = document.getElementById("cartItems");
+    const countElement = document.getElementById("cartCount");
+    const totalElement = document.getElementById("cartTotal");
+    const checkout = document.getElementById("checkoutButton");
 
     let totalItems = 0;
     let total = 0;
 
-
     Object.keys(cart).forEach(id => {
-
         totalItems += cart[id];
-
-        total +=
-            products[id].price *
-            cart[id];
-
+        total += products[id].price * cart[id];
     });
 
-
-    countElement.textContent =
-        totalItems;
-
-
-    totalElement.textContent =
-        formatPrice(total);
-
-
-    checkout.disabled =
-        totalItems === 0;
-
+    countElement.textContent = totalItems;
+    totalElement.textContent = formatPrice(total);
+    checkout.disabled = totalItems === 0;
 
     if(totalItems === 0){
-
         container.innerHTML = `
-
             <div class="empty-cart">
-
-                <div class="empty-cart-icon">
-                    🛒
-                </div>
-
-                <strong>
-                    Tu pedido está vacío
-                </strong>
-
-                <p>
-                    Agregá algunos productos para comenzar.
-                </p>
-
+                <div class="empty-cart-icon">🛒</div>
+                <strong>Tu pedido está vacío</strong>
+                <p>Agregá algunos productos para comenzar.</p>
             </div>
-
         `;
-
         return;
-
     }
-
 
     container.innerHTML = "";
 
-
     Object.keys(cart).forEach(id => {
 
-        const product =
-            products[id];
+        const product = products[id];
+        const quantity = cart[id];
+        const subtotal = product.price * quantity;
 
-        const quantity =
-            cart[id];
-
-        const subtotal =
-            product.price * quantity;
-
-
-        const item =
-            document.createElement("div");
-
-        item.className =
-            "cart-item";
-
+        const item = document.createElement("div");
+        item.className = "cart-item";
 
         item.innerHTML = `
-
-            <img
-                src="${product.image}"
-                alt="${product.name}"
-            >
-
+            <img src="${product.image}" alt="${product.name}">
             <div>
-
-                <h4>
-                    ${product.name}
-                </h4>
-
-                <div class="cart-item-price">
-                    ${formatPrice(subtotal)}
-                </div>
-
+                <h4>${product.name}</h4>
+                <div class="cart-item-price">${formatPrice(subtotal)}</div>
                 <div class="quantity">
-
-                    <button
-                        onclick="decrease(${id})">
-                        −
-                    </button>
-
-                    <span>
-                        ${quantity}
-                    </span>
-
-                    <button
-                        onclick="increase(${id})">
-                        +
-                    </button>
-
+                    <button onclick="decrease(${id})">−</button>
+                    <span>${quantity}</span>
+                    <button onclick="increase(${id})">+</button>
                 </div>
-
-                <button
-                    class="remove"
-                    onclick="removeFromCart(${id})">
-                    Eliminar
-                </button>
-
+                <button class="remove" onclick="removeFromCart(${id})">Eliminar</button>
             </div>
-
         `;
-
 
         container.appendChild(item);
 
@@ -2906,36 +2917,20 @@ function updateCart(){
 ========================================= */
 
 function formatPrice(value){
-
-    return "$" +
-        value.toLocaleString("es-AR");
-
+    return "$" + value.toLocaleString("es-AR");
 }
 
 
 /* =========================================
-   ABRIR CARRITO
+   ABRIR/CERRAR CARRITO
 ========================================= */
 
 function openCart(){
-
-    document
-        .getElementById("cartOverlay")
-        .classList.add("open");
-
+    document.getElementById("cartOverlay").classList.add("open");
 }
 
-
-/* =========================================
-   CERRAR CARRITO
-========================================= */
-
 function closeCart(){
-
-    document
-        .getElementById("cartOverlay")
-        .classList.remove("open");
-
+    document.getElementById("cartOverlay").classList.remove("open");
 }
 
 
@@ -2944,88 +2939,40 @@ function closeCart(){
 ========================================= */
 
 function openOrderModal(){
-
-    if(Object.keys(cart).length === 0){
-        return;
-    }
-
-
+    if(Object.keys(cart).length === 0) return;
     updateModalSummary();
-
-
-    document
-        .getElementById("orderModal")
-        .classList.add("open");
-
+    document.getElementById("orderModal").classList.add("open");
 }
-
-
-/* =========================================
-   CERRAR MODAL
-========================================= */
 
 function closeOrderModal(){
-
-    document
-        .getElementById("orderModal")
-        .classList.remove("open");
-
+    document.getElementById("orderModal").classList.remove("open");
 }
-
-
-/* =========================================
-   RESUMEN MODAL
-========================================= */
 
 function updateModalSummary(){
 
-    const summary =
-        document.getElementById("modalSummary");
-
-    const totalElement =
-        document.getElementById("modalTotal");
-
+    const summary = document.getElementById("modalSummary");
+    const totalElement = document.getElementById("modalTotal");
 
     let total = 0;
-
     summary.innerHTML = "";
-
 
     Object.keys(cart).forEach(id => {
 
-        const product =
-            products[id];
-
-        const quantity =
-            cart[id];
-
-        const subtotal =
-            product.price * quantity;
-
+        const product = products[id];
+        const quantity = cart[id];
+        const subtotal = product.price * quantity;
         total += subtotal;
 
-
         summary.innerHTML += `
-
             <div class="summary-line">
-
-                <span>
-                    ${quantity} × ${product.name}
-                </span>
-
-                <strong>
-                    ${formatPrice(subtotal)}
-                </strong>
-
+                <span>${quantity} × ${product.name}</span>
+                <strong>${formatPrice(subtotal)}</strong>
             </div>
-
         `;
 
     });
 
-
-    totalElement.textContent =
-        formatPrice(total);
+    totalElement.textContent = formatPrice(total);
 
 }
 
@@ -3036,154 +2983,72 @@ function updateModalSummary(){
 
 function sendOrder(){
 
-    const name =
-        document.getElementById("customerName")
-        .value.trim();
-
-    const phone =
-        document.getElementById("customerPhone")
-        .value.trim();
-
-    const method =
-        document.getElementById("deliveryMethod")
-        .value;
-
-    const address =
-        document.getElementById("customerAddress")
-        .value.trim();
-
-    const comment =
-        document.getElementById("customerComment")
-        .value.trim();
-
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const method = document.getElementById("deliveryMethod").value;
+    const address = document.getElementById("customerAddress").value.trim();
+    const coordinar = document.getElementById("coordinarEntrega").checked;
+    const comment = document.getElementById("customerComment").value.trim();
 
     if(!name){
-
         alert("Por favor ingresá tu nombre.");
-
         return;
-
     }
-
 
     if(!phone){
-
         alert("Por favor ingresá tu teléfono.");
-
         return;
-
     }
-
 
     if(method === "Envío" && !address){
-
         alert("Por favor ingresá la dirección.");
-
         return;
-
     }
-
 
     let total = 0;
+    let message = "🍕 *NUEVO PEDIDO - SABORES CASEROS*%0A%0A";
 
-    let message =
-        "🍕 *NUEVO PEDIDO - SABORES CASEROS*%0A%0A";
+    message += "👤 *Cliente:* " + encodeURIComponent(name) + "%0A";
+    message += "📱 *Teléfono:* " + encodeURIComponent(phone) + "%0A";
 
-
-    message +=
-        "👤 *Cliente:* " +
-        encodeURIComponent(name) +
-        "%0A";
-
-    message +=
-        "📱 *Teléfono:* " +
-        encodeURIComponent(phone) +
-        "%0A";
-
-    message +=
-        "📦 *Modalidad:* " +
-        encodeURIComponent(method) +
-        "%0A";
-
-
-    if(method === "Envío"){
-
-        message +=
-            "📍 *Dirección:* " +
-            encodeURIComponent(address) +
-            "%0A";
-
+    if (method === "Retiro") {
+        message += "📦 *Modalidad:* Retiro en local%0A";
+    } else {
+        message += "📦 *Modalidad:* Envío a domicilio%0A";
+        message += "📍 *Dirección:* " + encodeURIComponent(address) + "%0A";
     }
 
+    if (coordinar) {
+        message += "📅 *Coordinar entrega:* Sí - Quiero coordinar día y horario de entrega (Lunes a Sábado 9-18hs)%0A";
+    } else {
+        message += "📅 *Coordinar entrega:* No - Entrega estándar%0A";
+    }
 
-    message += "%0A";
+    message += "💳 *Pago:* Transferencia o efectivo al momento de la entrega%0A";
 
-    message += "🛒 *PEDIDO:*%0A";
-
+    message += "%0A🛒 *PEDIDO:*%0A";
 
     Object.keys(cart).forEach(id => {
 
-        const product =
-            products[id];
-
-        const quantity =
-            cart[id];
-
-        const subtotal =
-            product.price * quantity;
-
+        const product = products[id];
+        const quantity = cart[id];
+        const subtotal = product.price * quantity;
         total += subtotal;
 
-
-        message +=
-            "• " +
-            encodeURIComponent(product.name) +
-            " x" +
-            quantity +
-            " — " +
-            encodeURIComponent(formatPrice(subtotal)) +
-            "%0A";
+        message += "• " + encodeURIComponent(product.name) + " x" + quantity + " — " + encodeURIComponent(formatPrice(subtotal)) + "%0A";
 
     });
 
-
-    message += "%0A";
-
-    message +=
-        "💰 *TOTAL: " +
-        encodeURIComponent(formatPrice(total)) +
-        "*%0A";
-
+    message += "%0A💰 *TOTAL: " + encodeURIComponent(formatPrice(total)) + "*%0A";
 
     if(comment){
-
-        message += "%0A";
-
-        message +=
-            "📝 *Comentario:* " +
-            encodeURIComponent(comment) +
-            "%0A";
-
+        message += "%0A📝 *Comentario:* " + encodeURIComponent(comment) + "%0A";
     }
 
+    message += "%0A¡Hola! Quiero realizar este pedido 😊";
 
-    message += "%0A";
-
-    message +=
-        "¡Hola! Quiero realizar este pedido 😊";
-
-
-    const url =
-        "https://wa.me/" +
-        WHATSAPP_NUMBER +
-        "?text=" +
-        message;
-
-
-    window.open(
-        url,
-        "_blank"
-    );
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+    window.open(url, "_blank");
 
 }
 
@@ -3192,36 +3057,23 @@ function sendOrder(){
    FILTRO PRODUCTOS
 ========================================= */
 
-function filterProducts(category,button){
+function filterProducts(category, button){
 
-    document
-        .querySelectorAll(".category-btn")
-        .forEach(btn => {
-            btn.classList.remove("active");
-        });
-
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
 
     button.classList.add("active");
 
+    document.querySelectorAll(".product-card").forEach(card => {
 
-    document
-        .querySelectorAll(".product-card")
-        .forEach(card => {
+        if(category === "todos" || card.dataset.category === category){
+            card.style.display = "";
+        }else{
+            card.style.display = "none";
+        }
 
-            if(
-                category === "todos" ||
-                card.dataset.category === category
-            ){
-
-                card.style.display = "";
-
-            }else{
-
-                card.style.display = "none";
-
-            }
-
-        });
+    });
 
 }
 
@@ -3230,26 +3082,13 @@ function filterProducts(category,button){
    CERRAR AL HACER CLICK AFUERA
 ========================================= */
 
-document
-    .getElementById("cartOverlay")
-    .addEventListener("click",function(e){
+document.getElementById("cartOverlay").addEventListener("click", function(e){
+    if(e.target === this) closeCart();
+});
 
-        if(e.target === this){
-            closeCart();
-        }
-
-    });
-
-
-document
-    .getElementById("orderModal")
-    .addEventListener("click",function(e){
-
-        if(e.target === this){
-            closeOrderModal();
-        }
-
-    });
+document.getElementById("orderModal").addEventListener("click", function(e){
+    if(e.target === this) closeOrderModal();
+});
 
 
 /* =========================================
