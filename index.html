@@ -57,45 +57,86 @@ button{
 }
 
 /* =========================
-   HEADER
+   HEADER - MÁS COMPLETO
 ========================= */
 
 header{
     position:sticky;
     top:0;
     z-index:1000;
-    background:rgba(255,255,255,.96);
+    background:rgba(255,255,255,.98);
     backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
+    border-bottom:2px solid var(--primary);
+    box-shadow:0 2px 20px rgba(0,0,0,.06);
+}
+
+.header-top{
+    background:var(--primary);
+    color:white;
+    padding:6px 0;
+    text-align:center;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+.header-top span{
+    display:inline-block;
+    margin:0 12px;
+}
+
+.header-top .emoji{
+    font-size:1rem;
 }
 
 .nav{
-    min-height:76px;
+    min-height:72px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:20px;
+    gap:15px;
+    padding:8px 0;
 }
 
 .logo{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
     text-decoration:none;
     color:var(--dark);
-    font-weight:900;
-    font-size:1.25rem;
+    flex-shrink:0;
 }
 
-.logo-icon{
-    width:44px;
-    height:44px;
+.logo-img{
+    width:48px;
+    height:48px;
     border-radius:14px;
-    background:var(--primary);
-    display:grid;
-    place-items:center;
-    color:white;
-    font-size:1.35rem;
+    object-fit:contain;
+}
+
+.logo-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+}
+
+.logo-brand{
+    font-weight:900;
+    font-size:1.3rem;
+    color:var(--dark);
+    letter-spacing:-.5px;
+}
+
+.logo-brand span{
+    color:var(--primary);
+}
+
+.logo-sub{
+    font-size:.65rem;
+    color:#888;
+    font-weight:600;
+    letter-spacing:.3px;
+    text-transform:uppercase;
 }
 
 .nav-links{
@@ -108,11 +149,26 @@ header{
     text-decoration:none;
     color:var(--dark);
     font-weight:700;
-    font-size:.95rem;
+    font-size:.9rem;
+    transition:color .2s;
+    white-space:nowrap;
 }
 
 .nav-links a:hover{
     color:var(--primary);
+}
+
+.nav-links .highlight-link{
+    color:var(--primary);
+    background:#fff0eb;
+    padding:6px 14px;
+    border-radius:100px;
+    font-size:.8rem;
+}
+
+.nav-links .highlight-link:hover{
+    background:var(--primary);
+    color:white;
 }
 
 .cart-button{
@@ -125,6 +181,7 @@ header{
     align-items:center;
     gap:8px;
     font-weight:800;
+    flex-shrink:0;
 }
 
 .cart-count{
@@ -139,47 +196,160 @@ header{
 }
 
 /* =========================
-   HERO
+   MENÚ HAMBURGUESA
+========================= */
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:0;
+    padding:8px;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:28px;
+    height:3px;
+    background:var(--dark);
+    border-radius:3px;
+    transition:.3s;
+}
+
+.hamburger.active span:nth-child(1){
+    transform:rotate(45deg) translate(6px,6px);
+}
+
+.hamburger.active span:nth-child(2){
+    opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+    transform:rotate(-45deg) translate(6px,-6px);
+}
+
+.mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:white;
+    border-top:1px solid var(--border);
+    padding:20px 0;
+    gap:12px;
+}
+
+.mobile-menu.open{
+    display:flex;
+}
+
+.mobile-menu a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:700;
+    font-size:1rem;
+    padding:8px 0;
+    border-bottom:1px solid #f5f5f5;
+}
+
+.mobile-menu a:hover{
+    color:var(--primary);
+}
+
+.mobile-menu .highlight-link{
+    color:var(--primary);
+}
+
+/* =========================
+   HERO - CENTRADO CON LOGO GRANDE Y NEÓN
 ========================= */
 
 .hero{
     min-height:650px;
     display:flex;
     align-items:center;
+    justify-content:center;
+    text-align:center;
     position:relative;
     overflow:hidden;
     background:
-        linear-gradient(90deg,
-        rgba(28,28,28,.88) 0%,
-        rgba(28,28,28,.70) 45%,
-        rgba(28,28,28,.25) 100%),
+        linear-gradient(135deg,
+        rgba(28,28,28,.92) 0%,
+        rgba(28,28,28,.75) 50%,
+        rgba(28,28,28,.60) 100%),
         url("https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1800&q=85")
         center/cover;
 }
 
 .hero-content{
-    max-width:650px;
+    max-width:780px;
     color:white;
-    padding:80px 0;
+    padding:80px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.hero-logo-img{
+    width:260px;
+    height:auto;
+    max-width:90%;
+    display:block;
+    margin-bottom:25px;
+    filter:drop-shadow(0 0 20px rgba(214,40,40,.4)) drop-shadow(0 0 60px rgba(214,40,40,.2));
+    animation: neonPulse 2.5s ease-in-out infinite;
+    transition:filter .3s ease;
+}
+
+.hero-logo-img:hover{
+    filter:drop-shadow(0 0 30px rgba(214,40,40,.7)) drop-shadow(0 0 80px rgba(214,40,40,.4));
+}
+
+@keyframes neonPulse{
+    0%, 100%{
+        filter:drop-shadow(0 0 20px rgba(214,40,40,.4)) drop-shadow(0 0 60px rgba(214,40,40,.15));
+    }
+    50%{
+        filter:drop-shadow(0 0 35px rgba(214,40,40,.7)) drop-shadow(0 0 80px rgba(214,40,40,.3));
+    }
+}
+
+.hero-delivery-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(37,211,102,.2);
+    border:1px solid rgba(37,211,102,.4);
+    padding:10px 22px;
+    border-radius:100px;
+    font-size:.85rem;
+    font-weight:700;
+    margin-bottom:20px;
+    backdrop-filter:blur(4px);
+    color:var(--secondary);
+}
+
+.hero-delivery-badge .icon{
+    font-size:1.1rem;
 }
 
 .badge{
     display:inline-flex;
     align-items:center;
     gap:7px;
-    background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.25);
-    padding:8px 14px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    padding:8px 18px;
     border-radius:100px;
     font-size:.9rem;
     font-weight:700;
-    margin-bottom:22px;
+    margin-bottom:20px;
+    backdrop-filter:blur(4px);
 }
 
 .hero h1{
-    font-size:clamp(2.6rem,6vw,5rem);
+    font-size:clamp(2.8rem,7vw,5.2rem);
     line-height:1.02;
-    margin-bottom:22px;
+    margin-bottom:15px;
     letter-spacing:-2px;
 }
 
@@ -188,21 +358,33 @@ header{
 }
 
 .hero p{
-    font-size:1.18rem;
-    max-width:580px;
+    font-size:1.2rem;
+    max-width:600px;
     color:#f3f3f3;
-    margin-bottom:32px;
+    margin-bottom:10px;
+}
+
+.hero p.delivery-text{
+    font-size:1rem;
+    color:#ffe0b0;
+    background:rgba(0,0,0,.3);
+    padding:12px 24px;
+    border-radius:12px;
+    margin-bottom:30px;
+    backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.08);
 }
 
 .hero-buttons{
     display:flex;
     flex-wrap:wrap;
-    gap:13px;
+    gap:15px;
+    justify-content:center;
 }
 
 .btn{
     border:0;
-    padding:15px 23px;
+    padding:15px 28px;
     border-radius:14px;
     font-weight:900;
     text-decoration:none;
@@ -221,6 +403,7 @@ header{
 .btn-primary:hover{
     background:var(--primary-dark);
     transform:translateY(-2px);
+    box-shadow:0 8px 30px rgba(214,40,40,.4);
 }
 
 .btn-light{
@@ -229,6 +412,17 @@ header{
 }
 
 .btn-light:hover{
+    transform:translateY(-2px);
+}
+
+.btn-outline{
+    background:transparent;
+    color:white;
+    border:2px solid rgba(255,255,255,.3);
+}
+
+.btn-outline:hover{
+    background:rgba(255,255,255,.1);
     transform:translateY(-2px);
 }
 
@@ -483,11 +677,80 @@ section{
 }
 
 /* =========================
+   ZONAS DE ENTREGA
+========================= */
+
+.delivery-zones{
+    background:white;
+}
+
+.zones-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.zone-card{
+    background:#fafaf8;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    text-align:center;
+    transition:.25s;
+}
+
+.zone-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+}
+
+.zone-icon{
+    font-size:2.2rem;
+    margin-bottom:10px;
+}
+
+.zone-card h3{
+    color:var(--dark);
+    margin-bottom:6px;
+    font-size:1.1rem;
+}
+
+.zone-card .zone-sub{
+    color:#888;
+    font-size:.8rem;
+    font-weight:700;
+    display:block;
+    margin-bottom:14px;
+}
+
+.zone-card p{
+    font-size:.9rem;
+    color:#555;
+    line-height:1.7;
+}
+
+.zone-card .zone-tag{
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    font-size:.7rem;
+    font-weight:900;
+    padding:3px 12px;
+    border-radius:100px;
+    margin-top:12px;
+}
+
+.zone-card.consultar .zone-tag{
+    background:#f39c12;
+}
+
+/* =========================
    BENEFITS
 ========================= */
 
 .benefits{
-    background:white;
+    background:#fff8f0;
 }
 
 .benefit-layout{
@@ -591,6 +854,20 @@ footer{
     padding-bottom:30px;
 }
 
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+}
+
+.footer-logo-img{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    object-fit:contain;
+}
+
 footer h3{
     color:white;
     margin-bottom:12px;
@@ -619,7 +896,7 @@ footer a:hover{
 }
 
 /* =========================
-   WHATSAPP
+   BOTONES FLOTANTES - OCULTOS AL LLEGAR AL FOOTER
 ========================= */
 
 .whatsapp{
@@ -627,16 +904,68 @@ footer a:hover{
     right:20px;
     bottom:20px;
     z-index:1500;
-    width:58px;
-    height:58px;
+    width:60px;
+    height:60px;
     border-radius:50%;
-    background:var(--green);
+    background:#25d366;
     color:white;
-    display:grid;
-    place-items:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     text-decoration:none;
-    font-size:1.7rem;
-    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    box-shadow:0 8px 30px rgba(37,211,102,.4);
+    transition:all .3s ease;
+    border:3px solid white;
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+}
+
+.whatsapp.hidden{
+    opacity:0;
+    transform:scale(.8);
+    pointer-events:none;
+}
+
+.whatsapp:hover{
+    transform:scale(1.1) rotate(-5deg);
+    box-shadow:0 8px 40px rgba(37,211,102,.6);
+}
+
+.whatsapp svg{
+    width:34px;
+    height:34px;
+    fill:white;
+}
+
+.whatsapp .whatsapp-tooltip{
+    position:absolute;
+    right:70px;
+    background:#1c1c1c;
+    color:white;
+    padding:8px 16px;
+    border-radius:10px;
+    font-size:.75rem;
+    font-weight:700;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+.whatsapp:hover .whatsapp-tooltip{
+    opacity:1;
+}
+
+.whatsapp .whatsapp-tooltip::after{
+    content:"";
+    position:absolute;
+    right:-8px;
+    top:50%;
+    transform:translateY(-50%);
+    border-left:8px solid #1c1c1c;
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
 }
 
 /* =========================
@@ -946,6 +1275,23 @@ footer a:hover{
         display:none;
     }
 
+    .hamburger{
+        display:flex;
+    }
+
+    .mobile-menu{
+        display:none;
+        flex-direction:column;
+        background:white;
+        border-top:1px solid var(--border);
+        padding:20px 0;
+        gap:12px;
+    }
+
+    .mobile-menu.open{
+        display:flex;
+    }
+
     .products-grid{
         grid-template-columns:repeat(2,1fr);
     }
@@ -966,6 +1312,27 @@ footer a:hover{
     .footer-grid{
         grid-template-columns:1fr 1fr;
     }
+
+    .zones-grid{
+        grid-template-columns:1fr;
+    }
+
+    .header-top span{
+        display:inline;
+        margin:0 6px;
+    }
+
+    .header-top .hide-mobile{
+        display:none;
+    }
+
+    .logo-brand{
+        font-size:1.1rem;
+    }
+
+    .logo-sub{
+        font-size:.6rem;
+    }
 }
 
 @media(max-width:600px){
@@ -975,28 +1342,45 @@ footer a:hover{
     }
 
     .hero{
-        min-height:650px;
+        min-height:600px;
         background-position:center;
     }
 
     .hero-content{
-        padding:60px 0;
+        padding:50px 15px;
+    }
+
+    .hero-logo-img{
+        width:200px;
     }
 
     .hero h1{
         letter-spacing:-1px;
+        font-size:clamp(2.2rem,10vw,3.2rem);
     }
 
     .hero p{
         font-size:1rem;
     }
 
+    .hero p.delivery-text{
+        font-size:.85rem;
+        padding:10px 16px;
+    }
+
     .hero-buttons{
         flex-direction:column;
+        align-items:center;
     }
 
     .hero-buttons .btn{
         width:100%;
+        max-width:300px;
+    }
+
+    .hero-delivery-badge{
+        font-size:.75rem;
+        padding:8px 16px;
     }
 
     .trust-grid{
@@ -1042,12 +1426,50 @@ footer a:hover{
         padding:10px 12px;
     }
 
-    .logo span{
+    .cart-button span:not(.cart-count){
         display:none;
     }
 
     .form-row{
         grid-template-columns:1fr;
+    }
+
+    .whatsapp{
+        width:50px;
+        height:50px;
+        right:12px;
+        bottom:12px;
+    }
+
+    .whatsapp svg{
+        width:28px;
+        height:28px;
+    }
+
+    .whatsapp .whatsapp-tooltip{
+        display:none;
+    }
+
+    .header-top{
+        font-size:.7rem;
+        padding:4px 0;
+    }
+
+    .header-top .hide-mobile{
+        display:none;
+    }
+
+    .logo-img{
+        width:38px;
+        height:38px;
+    }
+
+    .logo-brand{
+        font-size:.95rem;
+    }
+
+    .logo-sub{
+        font-size:.55rem;
     }
 }
 </style>
@@ -1055,63 +1477,111 @@ footer a:hover{
 
 <body>
 
-<!-- HEADER -->
+<!-- HEADER - MÁS COMPLETO -->
 <header>
+
+    <!-- Barra superior -->
+    <div class="header-top">
+        <span class="emoji">🚚</span>
+        <span><strong>Envíos a domicilio</strong></span>
+        <span class="hide-mobile">|</span>
+        <span class="hide-mobile">📦 Coordinamos día y horario</span>
+        <span class="hide-mobile">|</span>
+        <span class="emoji">🏪</span>
+        <span class="hide-mobile">Ventas a negocios y almacenes</span>
+    </div>
+
     <div class="container nav">
 
         <a href="#" class="logo">
-            <div class="logo-icon">🍕</div>
-            <span>Sabores Caseros</span>
+            <img src="https://iili.io/C637w8u.md.png" alt="Sabores Caseros" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-brand">SABORES <span>CASEROS</span></span>
+                <span class="logo-sub">Comida para tu freezer</span>
+            </div>
         </a>
 
         <nav class="nav-links">
             <a href="#productos">Productos</a>
             <a href="#como-funciona">Cómo pedir</a>
+            <a href="#zonas">Zonas de entrega</a>
             <a href="#nosotros">Nosotros</a>
+            <a href="#negocios" class="highlight-link">🏪 Negocios</a>
         </nav>
 
         <button class="cart-button" onclick="openCart()">
-            🛒 Pedido
+            🛒 <span>Pedido</span>
             <span class="cart-count" id="cartCount">0</span>
         </button>
 
+        <!-- Botón hamburguesa -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
     </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="container">
+            <a href="#productos">🍕 Productos</a>
+            <a href="#como-funciona">📋 Cómo pedir</a>
+            <a href="#zonas">📍 Zonas de entrega</a>
+            <a href="#nosotros">👨‍🍳 Nosotros</a>
+            <a href="#negocios" class="highlight-link">🏪 Ventas a negocios</a>
+            <a href="#" onclick="openCart();return false;" style="color:var(--primary);font-weight:900;">🛒 Ver mi pedido</a>
+        </div>
+    </div>
+
 </header>
 
 
-<!-- HERO -->
+<!-- HERO - CENTRADO CON LOGO GRANDE Y NEÓN -->
 <section class="hero">
 
-    <div class="container">
+    <div class="hero-content">
 
-        <div class="hero-content">
+        <img src="https://iili.io/C637w8u.md.png" alt="Sabores Caseros" class="hero-logo-img">
 
-            <div class="badge">
-                🏠 Hecho de manera casera
-            </div>
+        <div class="hero-delivery-badge">
+            <span class="icon">🚚</span>
+            <span><strong>¡Hacemos envíos!</strong> Quedate en casa, pedí por la web, nosotros te lo llevamos</span>
+        </div>
 
-            <h1>
-                Sabor casero,<br>
-                <span>listo para tu freezer.</span>
-            </h1>
+        <div class="badge">
+            🏠 Hecho de manera casera
+        </div>
 
-            <p>
-                Pizzas, empanadas, milanesas, arrollados y tartas
-                preparadas con mucho sabor para que tengas siempre
-                algo rico y práctico para cocinar.
-            </p>
+        <h1>
+            Sabor casero,<br>
+            <span>listo para tu freezer.</span>
+        </h1>
 
-            <div class="hero-buttons">
+        <p>
+            Pizzas, empanadas, milanesas, arrollados y tartas
+            preparadas con mucho sabor para que tengas siempre
+            algo rico y práctico para cocinar.
+        </p>
 
-                <button class="btn btn-primary" onclick="openCart()">
-                    🛒 Hacer mi pedido
-                </button>
+        <p class="delivery-text">
+            🚚 <strong>Coordinamos día y horario de entrega según tu zona</strong> — ¡podemos entregar en el día!
+        </p>
 
-                <a href="#productos" class="btn btn-light">
-                    Ver productos
-                </a>
+        <div class="hero-buttons">
 
-            </div>
+            <button class="btn btn-primary" onclick="openCart()">
+                🛒 Hacer mi pedido
+            </button>
+
+            <a href="#productos" class="btn btn-light">
+                Ver productos
+            </a>
+
+            <a href="#negocios" class="btn btn-outline">
+                🏪 Ventas a negocios
+            </a>
 
         </div>
 
@@ -1142,10 +1612,10 @@ footer a:hover{
         </div>
 
         <div class="trust-item">
-            <div class="trust-icon">🔥</div>
+            <div class="trust-icon">🚚</div>
             <div>
-                <strong>Listos para cocinar</strong>
-                <span>Del freezer al horno</span>
+                <strong>Envíos a domicilio</strong>
+                <span>Coordinamos día y horario</span>
             </div>
         </div>
 
@@ -1632,7 +2102,66 @@ footer a:hover{
 </section>
 
 
-<!-- BENEFITS -->
+<!-- ZONAS DE ENTREGA -->
+<section class="delivery-zones" id="zonas">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="eyebrow">¿Dónde entregamos?</div>
+
+            <h2>
+                Zonas de entrega
+            </h2>
+
+            <p>
+                Hacemos entregas en las siguientes localidades.
+                Si no encontrás la tuya, consultanos.
+            </p>
+
+        </div>
+
+        <div class="zones-grid">
+
+            <div class="zone-card">
+                <div class="zone-icon">📍</div>
+                <h3>Zona 1</h3>
+                <span class="zone-sub">Entrega habitual</span>
+                <p>
+                    José C. Paz · San Miguel · Muñiz · Bella Vista · Grand Bourg · Tortuguitas · Los Polvorines · Villa de Mayo · Pablo Nogués
+                </p>
+                <span class="zone-tag">✅ Entrega directa</span>
+            </div>
+
+            <div class="zone-card">
+                <div class="zone-icon">🚗</div>
+                <h3>Zona 2</h3>
+                <span class="zone-sub">Entrega ampliada</span>
+                <p>
+                    Tierras Altas · Adolfo Sourdeaux · Francisco Álvarez · Moreno · La Reja · Trujui · Cuartel V
+                </p>
+                <span class="zone-tag">✅ Entrega con coordinación</span>
+            </div>
+
+            <div class="zone-card consultar">
+                <div class="zone-icon">❓</div>
+                <h3>Zona 3</h3>
+                <span class="zone-sub">Consultar disponibilidad</span>
+                <p>
+                    Del Viso · Manuel Alberti · Pilar y otras localidades cercanas
+                </p>
+                <span class="zone-tag">📞 Consultar</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS + NEGOCIOS -->
 <section class="benefits" id="nosotros">
 
     <div class="container benefit-layout">
@@ -1693,6 +2222,59 @@ footer a:hover{
 
 </section>
 
+<!-- SECCIÓN NEGOCIOS -->
+<section class="how" id="negocios" style="background:#fff0eb;">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="eyebrow">🏪 Ventas a negocios</div>
+
+            <h2>
+                Trabajamos con locales, almacenes y kioscos
+            </h2>
+
+            <p>
+                Si tenés un negocio y querés ofrecer nuestros productos,
+                <strong>coordinamos día y horario de entrega</strong> según tu zona.
+                ¡Podemos entregar en el día!
+            </p>
+
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center;">
+
+            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:10px;">🏪</div>
+                <h3 style="color:var(--dark);font-size:1rem;">Locales y almacenes</h3>
+                <p style="font-size:.85rem;color:#777;">Venta mayorista y minorista</p>
+            </div>
+
+            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:10px;">🚚</div>
+                <h3 style="color:var(--dark);font-size:1rem;">Entrega en el día</h3>
+                <p style="font-size:.85rem;color:#777;">Según zona y disponibilidad</p>
+            </div>
+
+            <div style="background:white;padding:30px;border-radius:20px;border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:10px;">📋</div>
+                <h3 style="color:var(--dark);font-size:1rem;">Coordinamos horario</h3>
+                <p style="font-size:.85rem;color:#777;">Día y hora a convenir</p>
+            </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:30px;">
+            <a href="https://wa.me/5491131566089" target="_blank" class="btn btn-primary" style="background:var(--green);">
+                💬 Consultar para mi negocio
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
 
 <!-- CTA -->
 <section class="cta">
@@ -1729,11 +2311,18 @@ footer a:hover{
         <div class="footer-grid">
 
             <div>
-                <h3>🍕 Sabores Caseros</h3>
+                <div class="footer-brand">
+                    <img src="https://iili.io/C637w8u.md.png" alt="Sabores Caseros" class="footer-logo-img">
+                    <h3>SABORES CASEROS</h3>
+                </div>
 
                 <p>
                     Comida casera preparada para que tengas
                     siempre algo rico y práctico en casa.
+                </p>
+                <p style="margin-top:10px;color:#888;font-size:.85rem;">
+                    🚚 Hacemos envíos a domicilio.<br>
+                    📦 Coordinamos día y horario según tu zona.
                 </p>
             </div>
 
@@ -1742,7 +2331,9 @@ footer a:hover{
 
                 <a href="#productos">Productos</a>
                 <a href="#como-funciona">Cómo pedir</a>
+                <a href="#zonas">Zonas de entrega</a>
                 <a href="#nosotros">Nosotros</a>
+                <a href="#negocios">🏪 Ventas a negocios</a>
             </div>
 
             <div>
@@ -1752,7 +2343,7 @@ footer a:hover{
                     Hacer un pedido
                 </a>
 
-                <a href="https://wa.me/5491100000000"
+                <a href="https://wa.me/5491131566089"
                    target="_blank">
                     WhatsApp
                 </a>
@@ -1761,7 +2352,7 @@ footer a:hover{
         </div>
 
         <div class="footer-bottom">
-            © 2026 Sabores Caseros · Todos los derechos reservados.
+            © 2026 SABORES CASEROS · Todos los derechos reservados.
         </div>
 
     </div>
@@ -1769,13 +2360,17 @@ footer a:hover{
 </footer>
 
 
-<!-- WHATSAPP -->
+<!-- WHATSAPP FLOTANTE OFICIAL -->
 <a
     class="whatsapp"
-    href="https://wa.me/5491100000000"
+    id="whatsappBtn"
+    href="https://wa.me/5491131566089"
     target="_blank"
     aria-label="WhatsApp">
-    💬
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-tooltip">¡Escribinos!</span>
 </a>
 
 
@@ -1966,17 +2561,72 @@ footer a:hover{
    CONFIGURACIÓN
 ========================================= */
 
-/*
-    CAMBIAR ESTE NÚMERO POR EL WHATSAPP REAL.
+const WHATSAPP_NUMBER = "5491131566089";
 
-    Formato:
-    549 + código de área + número
 
-    Ejemplo:
-    5491123456789
-*/
+/* =========================================
+   MENÚ HAMBURGUESA
+========================================= */
 
-const WHATSAPP_NUMBER = "5491100000000";
+document.addEventListener('DOMContentLoaded', function() {
+
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        });
+    });
+
+});
+
+
+/* =========================================
+   OCULTAR BOTONES FLOTANTES AL LLEGAR AL FOOTER
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const whatsappBtn = document.getElementById('whatsappBtn');
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                whatsappBtn.classList.add('hidden');
+
+            } else {
+
+                whatsappBtn.classList.remove('hidden');
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px 50px 0px'
+    });
+
+    const footer = document.querySelector('footer');
+
+    if (footer) {
+
+        observer.observe(footer);
+
+    }
+
+});
 
 
 /* =========================================
