@@ -37,6 +37,8 @@
     --border:#eadfd0;
     --shadow:0 12px 35px rgba(0,0,0,.10);
     --radius:20px;
+    --free-shipping:#2e7d32;
+    --free-shipping-bg:#e8f5e9;
 }
 
 *{
@@ -103,6 +105,13 @@ header{
 
 .header-top .emoji{
     font-size:.85rem;
+}
+
+.header-top .free-shipping-badge{
+    background:rgba(255,255,255,.2);
+    padding:2px 12px;
+    border-radius:100px;
+    font-weight:700;
 }
 
 .nav{
@@ -1649,6 +1658,57 @@ footer a:hover{
     padding:18px 20px;
 }
 
+/* INDICADOR DE ENVÍO GRATIS */
+.shipping-indicator{
+    background:var(--free-shipping-bg);
+    border:1px solid #a5d6a7;
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:14px;
+}
+
+.shipping-indicator .shipping-text{
+    font-size:.8rem;
+    font-weight:600;
+    color:var(--free-shipping);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.shipping-indicator .shipping-text .icon{
+    font-size:1rem;
+}
+
+.shipping-indicator .shipping-text .highlight{
+    color:var(--primary);
+    font-weight:900;
+}
+
+.shipping-progress{
+    width:100%;
+    height:6px;
+    background:#e0e0e0;
+    border-radius:3px;
+    margin-top:8px;
+    overflow:hidden;
+}
+
+.shipping-progress .progress-bar{
+    height:100%;
+    background:var(--primary);
+    border-radius:3px;
+    transition:width 0.5s ease;
+    width:0%;
+}
+
+.shipping-indicator .shipping-free{
+    color:var(--free-shipping);
+    font-weight:900;
+    font-size:.85rem;
+}
+
 .total-row{
     display:flex;
     justify-content:space-between;
@@ -2212,6 +2272,12 @@ footer a:hover{
         height:30px;
         font-size:1rem;
     }
+
+    .shipping-indicator .shipping-text{
+        font-size:.7rem;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
 }
 
 @media(max-width:400px){
@@ -2232,6 +2298,8 @@ footer a:hover{
         <span><strong>Envíos Lunes a Sábado</strong></span>
         <span class="hide-mobile">|</span>
         <span class="hide-mobile">🕐 9 a 18 hs</span>
+        <span class="hide-mobile">|</span>
+        <span class="free-shipping-badge">🎁 Envíos gratis superando los $30.000</span>
         <span class="hide-mobile">|</span>
         <span class="emoji">🏪</span>
         <span class="hide-mobile">Ventas a negocios</span>
@@ -2294,6 +2362,10 @@ footer a:hover{
         <div class="hero-delivery-badge">
             <span class="icon">🚚</span>
             <span><strong>Envíos Lunes a Sábado</strong> · 9 a 18 hs</span>
+        </div>
+
+        <div class="badge">
+            🎁 Envíos gratis superando los $30.000
         </div>
 
         <div class="badge">
@@ -2597,7 +2669,7 @@ footer a:hover{
                 </div>
             </article>
 
-            <!-- Producto 6: Albóndigas de pollo -->
+            <!-- Producto 6: Albóndigas de pollo (1 kg) -->
             <article class="product-card" data-category="otros" data-product-id="6">
                 <div class="product-image" onclick="openImageModal(6)">
                     <span class="product-tag">❄️ Freezadas</span>
@@ -2607,15 +2679,15 @@ footer a:hover{
                 </div>
                 <div class="product-info">
                     <h3>🍗 Albóndigas de pollo</h3>
-                    <p>Deliciosas albóndigas de pollo caseras 😋</p>
+                    <p>Deliciosas albóndigas de pollo caseras 😋<br>📦 Presentación: 1 kg</p>
                     <div class="product-bottom">
-                        <span class="price">$9.000</span>
+                        <span class="price">$9.000 <small>1 kg</small></span>
                         <button class="add-btn" onclick="addToCart(6)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <!-- Producto 7: PROMO SORRENTINOS + SALSA -->
+            <!-- Producto 7: PROMO SORRENTINOS + SALSA (15 unidades) -->
             <article class="product-card" data-category="pastas" data-product-id="7">
                 <div class="product-image" onclick="openImageModal(7)">
                     <span class="product-tag">🔥 PROMO</span>
@@ -2625,7 +2697,7 @@ footer a:hover{
                 </div>
                 <div class="product-info">
                     <h3>🍝 PROMO SORRENTINOS + SALSA</h3>
-                    <p>¡Una combinación exquisita y lista para disfrutar! 🔥</p>
+                    <p>¡Una combinación exquisita y lista para disfrutar! 🔥<br>📦 Sorrentinos: 15 unidades<br>🍅 Salsa bolognesa + 🧀 Queso rallado incluidos</p>
                     <div class="product-bottom">
                         <span class="price">$15.000</span>
                         <button class="add-btn" onclick="addToCart(7)">+ Agregar</button>
@@ -2633,7 +2705,7 @@ footer a:hover{
                 </div>
             </article>
 
-            <!-- Producto 8: Arrollado de pollo -->
+            <!-- Producto 8: Arrollado de pollo (1 kg aprox) -->
             <article class="product-card" data-category="otros" data-product-id="8">
                 <div class="product-image" onclick="openImageModal(8)">
                     <span class="product-tag">❄️ Freezado</span>
@@ -2643,9 +2715,9 @@ footer a:hover{
                 </div>
                 <div class="product-info">
                     <h3>🍗 Arrollado de pollo</h3>
-                    <p>Exquisito arrollado de pollo casero 🤤</p>
+                    <p>Exquisito arrollado de pollo casero 🤤<br>🍗 100% pechuga<br>📦 Peso aproximado: 1 kg</p>
                     <div class="product-bottom">
-                        <span class="price">$13.000</span>
+                        <span class="price">$13.000 <small>~1 kg</small></span>
                         <button class="add-btn" onclick="addToCart(8)">+ Agregar</button>
                     </div>
                 </div>
@@ -2654,14 +2726,14 @@ footer a:hover{
             <!-- Producto 9: Alfajores de maicena -->
             <article class="product-card" data-category="otros" data-product-id="9">
                 <div class="product-image" onclick="openImageModal(9)">
-                    <span class="product-tag">🍬 Dulce</span>
+                    <span class="product-tag">🍬 Dulce casero</span>
                     <div class="slider-container" id="slider-9">
                         <img src="https://iili.io/Cmxtn2e.png" alt="Alfajores de maicena">
                     </div>
                 </div>
                 <div class="product-info">
                     <h3>🍬 Alfajores de maicena</h3>
-                    <p>Deliciosos y tiernos alfajores de maicena 😍</p>
+                    <p>Y para deleitarse también ofrecemos ricos y caseritos alfajores de maicena 😍</p>
                     <div class="product-bottom">
                         <span class="price">$3.000</span>
                         <button class="add-btn" onclick="addToCart(9)">+ Agregar</button>
@@ -2961,6 +3033,7 @@ footer a:hover{
                 <p>Comida casera preparada para que tengas siempre algo rico y práctico en casa.</p>
                 <p style="margin-top:8px;color:#888;font-size:.8rem;">
                     🚚 Envíos Lunes a Sábado · 9 a 18 hs<br>
+                    🎁 Envíos gratis superando los $30.000<br>
                     💳 Transferencia o efectivo al momento de la entrega
                 </p>
             </div>
@@ -3027,6 +3100,17 @@ footer a:hover{
         </div>
 
         <div class="cart-footer">
+
+            <!-- INDICADOR DE ENVÍO GRATIS -->
+            <div class="shipping-indicator" id="shippingIndicator">
+                <div class="shipping-text" id="shippingText">
+                    <span><span class="icon">🚚</span> Envíos gratis superando los <strong>$30.000</strong></span>
+                    <span id="shippingStatus">Faltan $30.000</span>
+                </div>
+                <div class="shipping-progress">
+                    <div class="progress-bar" id="shippingProgressBar" style="width:0%"></div>
+                </div>
+            </div>
 
             <div class="total-row">
                 <span>Total estimado</span>
@@ -3281,28 +3365,28 @@ const productData = {
         name: "🍗 Albóndigas de pollo",
         price: 9000,
         tag: "❄️ Freezadas",
-        desc: "Deliciosas albóndigas de pollo caseras 😋\n🍗 Una opción sabrosa y práctica para disfrutar en familia",
+        desc: "Deliciosas albóndigas de pollo caseras 😋\n🍗 Una opción sabrosa y práctica para disfrutar en familia\n📦 Presentación: 1 kg",
         images: ["https://iili.io/Cmxo49f.png"]
     },
     7: {
         name: "🍝 PROMO SORRENTINOS + SALSA",
         price: 15000,
         tag: "🔥 PROMO",
-        desc: "¡Una combinación exquisita y lista para disfrutar! 🔥\n🍝 Sorrentinos\n🍅 Salsa bolognesa\n🧀 Queso rallado\n❄️ Producto frizado",
+        desc: "¡Una combinación exquisita y lista para disfrutar! 🔥\n🍝 Sorrentinos (15 unidades)\n🍅 Salsa bolognesa\n🧀 Queso rallado\n❄️ Producto frizado",
         images: ["https://iili.io/CmxxDWN.png"]
     },
     8: {
         name: "🍗 Arrollado de pollo",
         price: 13000,
         tag: "❄️ Freezado",
-        desc: "Exquisito arrollado de pollo casero 🤤\n🍗 Elaborado con 100% pechuga\n❄️ Producto frizado",
+        desc: "Exquisito arrollado de pollo casero 🤤\n🍗 Elaborado con 100% pechuga\n📦 Peso aproximado: 1 kg\n❄️ Producto frizado",
         images: ["https://iili.io/CmxlXqJ.png"]
     },
     9: {
         name: "🍬 Alfajores de maicena",
         price: 3000,
-        tag: "🍬 Dulce",
-        desc: "Deliciosos y tiernos alfajores de maicena 😍\n🍬 Perfectos para acompañar unos mates\n📦 Presentación: 6 unidades",
+        tag: "🍬 Dulce casero",
+        desc: "Y para deleitarse también ofrecemos ricos y caseritos alfajores de maicena 😍\n🍬 Perfectos para acompañar unos mates\n📦 Presentación: 6 unidades",
         images: ["https://iili.io/Cmxtn2e.png"]
     },
     10: {
@@ -3536,7 +3620,7 @@ const products = {
         image:"https://iili.io/CmxCsR4.png"
     },
     6:{
-        name:"🍗 Albóndigas de pollo",
+        name:"🍗 Albóndigas de pollo (1 kg)",
         price:9000,
         image:"https://iili.io/Cmxo49f.png"
     },
@@ -3546,7 +3630,7 @@ const products = {
         image:"https://iili.io/CmxxDWN.png"
     },
     8:{
-        name:"🍗 Arrollado de pollo",
+        name:"🍗 Arrollado de pollo (~1 kg)",
         price:13000,
         image:"https://iili.io/CmxlXqJ.png"
     },
@@ -3556,12 +3640,12 @@ const products = {
         image:"https://iili.io/Cmxtn2e.png"
     },
     10:{
-        name:"🍗 Milanesas de pollo",
+        name:"🍗 Milanesas de pollo (1 kg)",
         price:9000,
         image:"https://iili.io/CmxmfBp.png"
     },
     11:{
-        name:"🥟 Empanadas",
+        name:"🥟 Empanadas (docena)",
         price:15000,
         image:"https://iili.io/CmzHkfR.png"
     }
@@ -3610,8 +3694,10 @@ function removeFromCart(id){
 
 
 /* =========================================
-   ACTUALIZAR CARRITO
+   ACTUALIZAR CARRITO (con envío gratis)
 ========================================= */
+
+const FREE_SHIPPING_THRESHOLD = 30000;
 
 function updateCart(){
 
@@ -3631,6 +3717,9 @@ function updateCart(){
     countElement.textContent = totalItems;
     totalElement.textContent = formatPrice(total);
     checkout.disabled = totalItems === 0;
+
+    // Actualizar indicador de envío gratis
+    updateShippingIndicator(total);
 
     if(totalItems === 0){
         container.innerHTML = `
@@ -3672,6 +3761,33 @@ function updateCart(){
 
     });
 
+}
+
+function updateShippingIndicator(total) {
+    const statusElement = document.getElementById('shippingStatus');
+    const progressBar = document.getElementById('shippingProgressBar');
+    const indicator = document.getElementById('shippingIndicator');
+
+    if (total === 0) {
+        statusElement.textContent = `Faltan $30.000`;
+        progressBar.style.width = '0%';
+        indicator.style.borderColor = '#a5d6a7';
+        return;
+    }
+
+    if (total >= FREE_SHIPPING_THRESHOLD) {
+        statusElement.innerHTML = '🎉 ¡Envío gratis!';
+        progressBar.style.width = '100%';
+        indicator.style.borderColor = '#2e7d32';
+        indicator.style.background = '#e8f5e9';
+    } else {
+        const faltante = FREE_SHIPPING_THRESHOLD - total;
+        const porcentaje = (total / FREE_SHIPPING_THRESHOLD) * 100;
+        statusElement.innerHTML = `Faltan <span class="highlight">${formatPrice(faltante)}</span> para envío gratis`;
+        progressBar.style.width = Math.min(porcentaje, 100) + '%';
+        indicator.style.borderColor = '#a5d6a7';
+        indicator.style.background = '#e8f5e9';
+    }
 }
 
 
@@ -3735,6 +3851,23 @@ function updateModalSummary(){
 
     });
 
+    // Agregar línea de envío
+    if (total >= FREE_SHIPPING_THRESHOLD) {
+        summary.innerHTML += `
+            <div class="summary-line" style="color:#2e7d32;font-weight:700;">
+                <span>🚚 Envío</span>
+                <strong>¡GRATIS!</strong>
+            </div>
+        `;
+    } else {
+        summary.innerHTML += `
+            <div class="summary-line" style="color:#888;">
+                <span>🚚 Envío</span>
+                <strong>A consultar</strong>
+            </div>
+        `;
+    }
+
     totalElement.textContent = formatPrice(total);
 
 }
@@ -3790,6 +3923,13 @@ function sendOrder(){
     }
 
     message += "💳 *Pago:* Transferencia o efectivo al momento de la entrega%0A";
+
+    // Envío gratis
+    if (total >= FREE_SHIPPING_THRESHOLD) {
+        message += "🚚 *Envío:* ¡GRATIS! (supera los $30.000)%0A";
+    } else {
+        message += "🚚 *Envío:* A consultar (no supera los $30.000)%0A";
+    }
 
     message += "%0A🛒 *PEDIDO:*%0A";
 
