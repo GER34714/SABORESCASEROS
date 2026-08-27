@@ -9,7 +9,7 @@
    OG TAGS - PARA COMPARTIR EN REDES
 ========================= -->
 <meta property="og:title" content="Sabores Caseros | Comida lista para tu freezer" />
-<meta property="og:description" content="Pizzas, empanadas, milanesas, arrollados y tartas caseras. Pedí online y recibí tu pedido. ¡Hacemos envíos!" />
+<meta property="og:description" content="Pastas, pizzas, milanesas, empanadas y más. Pedí online y recibí tu pedido. ¡Hacemos envíos!" />
 <meta property="og:image" content="https://spwurhpdsvqlwsfyzyrn.supabase.co/storage/v1/object/public/gallery/2e749399-d05c-49cd-a49e-2916f970ae6e%20(2).jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -18,11 +18,11 @@
 <meta property="og:site_name" content="Sabores Caseros" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sabores Caseros | Comida lista para tu freezer" />
-<meta name="twitter:description" content="Pizzas, empanadas, milanesas, arrollados y tartas caseras. Pedí online y recibí tu pedido." />
+<meta name="twitter:description" content="Pastas, pizzas, milanesas, empanadas y más. Pedí online y recibí tu pedido." />
 <meta name="twitter:image" content="https://spwurhpdsvqlwsfyzyrn.supabase.co/storage/v1/object/public/gallery/2e749399-d05c-49cd-a49e-2916f970ae6e.jpg" />
 
 <title>Sabores Caseros | Comida lista para tu freezer</title>
-<meta name="description" content="Pizzas, empanadas, milanesas, arrollados y tartas caseras. Pedí online y recibí tu pedido.">
+<meta name="description" content="Pastas, pizzas, milanesas, empanadas, albóndigas y más. Pedí online y recibí tu pedido.">
 
 <style>
 :root{
@@ -314,7 +314,7 @@ header{
 }
 
 /* =========================
-   HERO - LOGO GIGANTE
+   HERO
 ========================= */
 
 .hero{
@@ -750,20 +750,84 @@ section{
 }
 
 .product-image{
-    height:200px;
+    height:220px;
     position:relative;
     overflow:hidden;
+    background:#f5f5f5;
+    cursor:pointer;
 }
 
-.product-image img{
-    width:100%;
+.product-image .slider-container{
+    display:flex;
     height:100%;
-    object-fit:cover;
-    transition:.4s;
+    transition:transform 0.4s ease;
 }
 
-.product-card:hover .product-image img{
-    transform:scale(1.05);
+.product-image .slider-container img{
+    min-width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:5px;
+    pointer-events:none;
+}
+
+/* Flechas del slider de producto */
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.6);
+    color:white;
+    border:0;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    font-size:1rem;
+    cursor:pointer;
+    z-index:5;
+    transition:background 0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(4px);
+}
+
+.slider-btn:hover{
+    background:rgba(0,0,0,0.85);
+}
+
+.slider-btn.prev-img{
+    left:8px;
+}
+
+.slider-btn.next-img{
+    right:8px;
+}
+
+/* Indicadores de imágenes */
+.img-dots{
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:6px;
+    z-index:5;
+}
+
+.img-dots span{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.5);
+    transition:background 0.3s;
+    cursor:pointer;
+}
+
+.img-dots span.active{
+    background:var(--primary);
+    width:18px;
+    border-radius:4px;
 }
 
 .product-tag{
@@ -772,11 +836,12 @@ section{
     left:12px;
     background:white;
     color:var(--primary);
-    padding:5px 10px;
+    padding:4px 10px;
     border-radius:8px;
     font-size:.7rem;
     font-weight:900;
     box-shadow:0 5px 15px rgba(0,0,0,.12);
+    z-index:6;
 }
 
 .product-info{
@@ -797,6 +862,7 @@ section{
     font-size:.85rem;
     margin-bottom:14px;
     flex:1;
+    line-height:1.5;
 }
 
 .product-bottom{
@@ -812,6 +878,13 @@ section{
     font-weight:900;
 }
 
+.price small{
+    font-size:.7rem;
+    font-weight:400;
+    display:block;
+    color:#888;
+}
+
 .add-btn{
     border:0;
     background:var(--dark);
@@ -823,6 +896,209 @@ section{
 }
 
 .add-btn:hover{
+    background:var(--primary);
+}
+
+/* =========================
+   MODAL DE IMAGEN DEL PRODUCTO
+========================= */
+
+.image-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    transition:all 0.3s ease;
+}
+
+.image-modal.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.image-modal-content{
+    width:min(900px,95%);
+    max-height:90vh;
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    position:relative;
+}
+
+.image-modal-content .close-modal-img{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:36px;
+    height:36px;
+    border:0;
+    background:rgba(0,0,0,0.7);
+    color:white;
+    border-radius:50%;
+    font-size:1.2rem;
+    cursor:pointer;
+    z-index:10;
+    transition:background 0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.image-modal-content .close-modal-img:hover{
+    background:rgba(0,0,0,0.95);
+}
+
+.modal-image-section{
+    background:#f5f5f5;
+    position:relative;
+    min-height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.modal-image-section .slider-container-modal{
+    display:flex;
+    height:100%;
+    width:100%;
+    transition:transform 0.4s ease;
+}
+
+.modal-image-section .slider-container-modal img{
+    min-width:100%;
+    height:100%;
+    max-height:500px;
+    object-fit:contain;
+    padding:20px;
+}
+
+.modal-image-section .slider-btn-modal{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    font-size:1.2rem;
+    cursor:pointer;
+    z-index:5;
+    transition:background 0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-image-section .slider-btn-modal:hover{
+    background:rgba(0,0,0,0.8);
+}
+
+.modal-image-section .slider-btn-modal.prev-modal{
+    left:12px;
+}
+
+.modal-image-section .slider-btn-modal.next-modal{
+    right:12px;
+}
+
+.modal-image-section .img-dots-modal{
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:8px;
+    z-index:5;
+}
+
+.modal-image-section .img-dots-modal span{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.4);
+    transition:background 0.3s;
+    cursor:pointer;
+}
+
+.modal-image-section .img-dots-modal span.active{
+    background:var(--primary);
+    width:24px;
+    border-radius:5px;
+}
+
+.modal-info-section{
+    padding:30px 28px;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+    max-height:90vh;
+}
+
+.modal-info-section h2{
+    color:var(--dark);
+    font-size:1.4rem;
+    margin-bottom:4px;
+}
+
+.modal-info-section .modal-price{
+    color:var(--primary);
+    font-size:1.8rem;
+    font-weight:900;
+    margin-bottom:14px;
+}
+
+.modal-info-section .modal-price small{
+    font-size:.9rem;
+    font-weight:400;
+    color:#888;
+    display:block;
+}
+
+.modal-info-section .modal-desc{
+    color:#555;
+    font-size:.95rem;
+    line-height:1.7;
+    margin-bottom:18px;
+    white-space:pre-line;
+}
+
+.modal-info-section .modal-tag{
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    padding:4px 14px;
+    border-radius:100px;
+    font-size:.75rem;
+    font-weight:700;
+    margin-bottom:16px;
+    align-self:flex-start;
+}
+
+.modal-info-section .modal-add-btn{
+    border:0;
+    background:var(--dark);
+    color:white;
+    border-radius:12px;
+    padding:14px;
+    font-weight:900;
+    font-size:1rem;
+    transition:background 0.3s;
+    margin-top:auto;
+}
+
+.modal-info-section .modal-add-btn:hover{
     background:var(--primary);
 }
 
@@ -1668,6 +1944,33 @@ footer a:hover{
     .carrusel-slide .precio-oferta .ahora{
         font-size:2.2rem;
     }
+
+    .image-modal-content{
+        grid-template-columns:1fr;
+        max-height:95vh;
+        width:100%;
+    }
+
+    .modal-image-section{
+        min-height:280px;
+    }
+
+    .modal-image-section .slider-container-modal img{
+        max-height:300px;
+    }
+
+    .modal-info-section{
+        max-height:50vh;
+        padding:20px;
+    }
+
+    .modal-info-section h2{
+        font-size:1.2rem;
+    }
+
+    .modal-info-section .modal-price{
+        font-size:1.5rem;
+    }
 }
 
 @media(max-width:600px){
@@ -1867,6 +2170,48 @@ footer a:hover{
         height:32px;
         font-size:.9rem;
     }
+
+    .image-modal-content{
+        border-radius:16px;
+    }
+
+    .modal-image-section{
+        min-height:200px;
+    }
+
+    .modal-image-section .slider-container-modal img{
+        max-height:220px;
+        padding:12px;
+    }
+
+    .modal-info-section{
+        padding:16px;
+        max-height:60vh;
+    }
+
+    .modal-info-section h2{
+        font-size:1rem;
+    }
+
+    .modal-info-section .modal-price{
+        font-size:1.2rem;
+    }
+
+    .modal-info-section .modal-desc{
+        font-size:.85rem;
+    }
+
+    .modal-image-section .slider-btn-modal{
+        width:28px;
+        height:28px;
+        font-size:1rem;
+    }
+
+    .image-modal-content .close-modal-img{
+        width:30px;
+        height:30px;
+        font-size:1rem;
+    }
 }
 
 @media(max-width:400px){
@@ -1961,7 +2306,7 @@ footer a:hover{
         </h1>
 
         <p>
-            Pizzas, empanadas, milanesas, arrollados y tartas
+            Pastas, pizzas, milanesas, empanadas, albóndigas y más,
             preparadas con mucho sabor.
         </p>
 
@@ -2010,49 +2355,49 @@ footer a:hover{
 
                 <div class="carrusel-slide">
                     <div class="info">
-                        <h3>🔥 Pizza + Empanadas</h3>
-                        <p>Llevate una pizza de mozzarella + 12 empanadas a elección</p>
+                        <h3>🔥 Promo 3 Pizzas</h3>
+                        <p>1 Calabresa + 2 Muzzarella</p>
                         <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍕 Pizza</span>
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥟 12 Empanadas</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍕 Calabresa</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍕 2 Muzzarella</span>
                         </div>
                     </div>
                     <div class="precio-oferta">
-                        <span class="antes">$15.000</span>
-                        <span class="ahora">$12.500</span>
-                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
+                        <span class="antes">$28.000</span>
+                        <span class="ahora">$20.000</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $8.000</span>
                     </div>
                 </div>
 
                 <div class="carrusel-slide">
                     <div class="info">
-                        <h3>🍗 Milanesas + Arrollado</h3>
-                        <p>6 milanesas de pollo + 1 arrollado de pollo</p>
+                        <h3>🍝 Sorrentinos + Salsa</h3>
+                        <p>Sorrentinos + salsa bolognesa + queso rallado</p>
                         <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍗 6 Milanesas</span>
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥘 Arrollado</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥟 Sorrentinos</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍅 Salsa</span>
                         </div>
                     </div>
                     <div class="precio-oferta">
-                        <span class="antes">$21.000</span>
-                        <span class="ahora">$18.500</span>
-                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
-                    </div>
-                </div>
-
-                <div class="carrusel-slide">
-                    <div class="info">
-                        <h3>🥧 Combo Tartas</h3>
-                        <p>2 tartas a elección (verduras o pollo)</p>
-                        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥧 Tarta verduras</span>
-                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🥧 Tarta pollo</span>
-                        </div>
-                    </div>
-                    <div class="precio-oferta">
-                        <span class="antes">$17.500</span>
+                        <span class="antes">$18.000</span>
                         <span class="ahora">$15.000</span>
-                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.500</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $3.000</span>
+                    </div>
+                </div>
+
+                <div class="carrusel-slide">
+                    <div class="info">
+                        <h3>🍗 Milanesas Promo</h3>
+                        <p>2 kg de milanesas de pollo</p>
+                        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🍗 2 kg Milanesas</span>
+                            <span style="background:rgba(255,255,255,.15);padding:4px 12px;border-radius:100px;font-size:.8rem;">🧄 Ajo y perejil</span>
+                        </div>
+                    </div>
+                    <div class="precio-oferta">
+                        <span class="antes">$18.000</span>
+                        <span class="ahora">$16.000</span>
+                        <span style="font-size:.9rem;font-weight:400;color:#ffb3b3;">Ahorrá $2.000</span>
                     </div>
                 </div>
 
@@ -2131,131 +2476,238 @@ footer a:hover{
         <div class="category-buttons">
 
             <button class="category-btn active" onclick="filterProducts('todos',this)">Todos</button>
+            <button class="category-btn" onclick="filterProducts('pastas',this)">🍝 Pastas</button>
             <button class="category-btn" onclick="filterProducts('pizzas',this)">🍕 Pizzas</button>
-            <button class="category-btn" onclick="filterProducts('empanadas',this)">🥟 Empanadas</button>
             <button class="category-btn" onclick="filterProducts('milanesas',this)">🍗 Milanesas</button>
+            <button class="category-btn" onclick="filterProducts('empanadas',this)">🥟 Empanadas</button>
             <button class="category-btn" onclick="filterProducts('otros',this)">🥧 Otros</button>
 
         </div>
 
         <div class="products-grid" id="productsGrid">
 
-            <article class="product-card" data-category="pizzas">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezada</span>
-                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85" alt="Pizza de mozzarella">
+            <!-- Producto 1: Sorrentinos con masa al huevo -->
+            <article class="product-card" data-category="pastas" data-product-id="1">
+                <div class="product-image" onclick="openImageModal(1)">
+                    <span class="product-tag">❄️ Freezados</span>
+                    <div class="slider-container" id="slider-1">
+                        <img src="https://iili.io/Cmo1Cbt.png" alt="Sorrentinos con masa al huevo 1">
+                        <img src="https://iili.io/CmoGYx9.png" alt="Sorrentinos con masa al huevo 2">
+                    </div>
+                    <button class="slider-btn prev-img" onclick="event.stopPropagation();slideProduct(1, -1)">‹</button>
+                    <button class="slider-btn next-img" onclick="event.stopPropagation();slideProduct(1, 1)">›</button>
+                    <div class="img-dots" id="dots-1">
+                        <span class="active" onclick="event.stopPropagation();goToImage(1, 0)"></span>
+                        <span onclick="event.stopPropagation();goToImage(1, 1)"></span>
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Pizza de mozzarella</h3>
-                    <p>Pizza casera lista para llevar al horno.</p>
+                    <h3>🥟 Sorrentinos con masa al huevo</h3>
+                    <p>Exquisitos sorrentinos caseros con masa al huevo 🍝</p>
                     <div class="product-bottom">
-                        <span class="price">$8.000</span>
+                        <span class="price">$9.000</span>
                         <button class="add-btn" onclick="addToCart(1)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="empanadas">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezadas</span>
-                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Empanadas de pollo">
+            <!-- Producto 2: Fideos al huevo -->
+            <article class="product-card" data-category="pastas" data-product-id="2">
+                <div class="product-image" onclick="openImageModal(2)">
+                    <span class="product-tag">❄️ Freezados</span>
+                    <div class="slider-container" id="slider-2">
+                        <img src="https://iili.io/Cmoh8wQ.png" alt="Fideos al huevo 1">
+                        <img src="https://iili.io/CmobA67.png" alt="Fideos al huevo 2">
+                    </div>
+                    <button class="slider-btn prev-img" onclick="event.stopPropagation();slideProduct(2, -1)">‹</button>
+                    <button class="slider-btn next-img" onclick="event.stopPropagation();slideProduct(2, 1)">›</button>
+                    <div class="img-dots" id="dots-2">
+                        <span class="active" onclick="event.stopPropagation();goToImage(2, 0)"></span>
+                        <span onclick="event.stopPropagation();goToImage(2, 1)"></span>
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Empanadas de pollo</h3>
-                    <p>Rellenas de pollo, listas para freír u hornear.</p>
+                    <h3>🍝 Fideos al huevo</h3>
+                    <p>Deliciosos fideos caseros al huevo 😋</p>
                     <div class="product-bottom">
-                        <span class="price">$7.000</span>
+                        <span class="price">$5.500</span>
                         <button class="add-btn" onclick="addToCart(2)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="empanadas">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezadas</span>
-                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85" alt="Empanadas de carne">
+            <!-- Producto 3: Fideos de remolacha -->
+            <article class="product-card" data-category="pastas" data-product-id="3">
+                <div class="product-image" onclick="openImageModal(3)">
+                    <span class="product-tag">❄️ Freezados</span>
+                    <div class="slider-container" id="slider-3">
+                        <img src="https://iili.io/CmoyMMl.png" alt="Fideos de remolacha">
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Empanadas de carne</h3>
-                    <p>Clásicas empanadas de carne, congeladas.</p>
+                    <h3>🫜 Fideos de remolacha</h3>
+                    <p>Sabrosos fideos caseros de remolacha ❤️</p>
                     <div class="product-bottom">
-                        <span class="price">$7.000</span>
+                        <span class="price">$5.500</span>
                         <button class="add-btn" onclick="addToCart(3)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="empanadas">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezadas</span>
-                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85" alt="Empanadas de jamón y queso">
+            <!-- Producto 4: Sorrentinos con masa de remolacha -->
+            <article class="product-card" data-category="pastas" data-product-id="4">
+                <div class="product-image" onclick="openImageModal(4)">
+                    <span class="product-tag">❄️ Freezados</span>
+                    <div class="slider-container" id="slider-4">
+                        <img src="https://iili.io/CmxKXyB.png" alt="Sorrentinos con masa de remolacha 1">
+                        <img src="https://iili.io/Cmxqogf.png" alt="Sorrentinos con masa de remolacha 2">
+                    </div>
+                    <button class="slider-btn prev-img" onclick="event.stopPropagation();slideProduct(4, -1)">‹</button>
+                    <button class="slider-btn next-img" onclick="event.stopPropagation();slideProduct(4, 1)">›</button>
+                    <div class="img-dots" id="dots-4">
+                        <span class="active" onclick="event.stopPropagation();goToImage(4, 0)"></span>
+                        <span onclick="event.stopPropagation();goToImage(4, 1)"></span>
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Empanadas de JyQ</h3>
-                    <p>Jamón y queso, las favoritas de todos.</p>
+                    <h3>🥟 Sorrentinos con masa de remolacha</h3>
+                    <p>Exquisitos sorrentinos caseros con masa de remolacha 😍</p>
                     <div class="product-bottom">
-                        <span class="price">$7.000</span>
+                        <span class="price">$9.000</span>
                         <button class="add-btn" onclick="addToCart(4)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="milanesas">
-                <div class="product-image">
-                    <span class="product-tag">🥩 Frescas</span>
-                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85" alt="Milanesas de pollo">
+            <!-- Producto 5: PROMO 3 PIZZAS -->
+            <article class="product-card" data-category="pizzas" data-product-id="5">
+                <div class="product-image" onclick="openImageModal(5)">
+                    <span class="product-tag">🔥 PROMO</span>
+                    <div class="slider-container" id="slider-5">
+                        <img src="https://iili.io/CmxCsR4.png" alt="Promo 3 Pizzas">
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Milanesas de pollo</h3>
-                    <p>Frescas, listas para cocinar.</p>
+                    <h3>🍕 PROMO 3 PIZZAS</h3>
+                    <p>¡Promo irresistible para disfrutar en casa! 🔥</p>
                     <div class="product-bottom">
-                        <span class="price">$9.000</span>
+                        <span class="price">$20.000</span>
                         <button class="add-btn" onclick="addToCart(5)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="otros">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezado</span>
-                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Arrollado de pollo">
+            <!-- Producto 6: Albóndigas de pollo -->
+            <article class="product-card" data-category="otros" data-product-id="6">
+                <div class="product-image" onclick="openImageModal(6)">
+                    <span class="product-tag">❄️ Freezadas</span>
+                    <div class="slider-container" id="slider-6">
+                        <img src="https://iili.io/Cmxo49f.png" alt="Albóndigas de pollo">
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Arrollado de pollo</h3>
-                    <p>Arrollado casero para conservar en el freezer.</p>
+                    <h3>🍗 Albóndigas de pollo</h3>
+                    <p>Deliciosas albóndigas de pollo caseras 😋</p>
                     <div class="product-bottom">
-                        <span class="price">$12.000</span>
+                        <span class="price">$9.000</span>
                         <button class="add-btn" onclick="addToCart(6)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="otros">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezada</span>
-                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85" alt="Tarta de verduras">
+            <!-- Producto 7: PROMO SORRENTINOS + SALSA -->
+            <article class="product-card" data-category="pastas" data-product-id="7">
+                <div class="product-image" onclick="openImageModal(7)">
+                    <span class="product-tag">🔥 PROMO</span>
+                    <div class="slider-container" id="slider-7">
+                        <img src="https://iili.io/CmxxDWN.png" alt="Promo Sorrentinos + Salsa">
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Tarta de verduras</h3>
-                    <p>Práctica y lista para cocinar.</p>
+                    <h3>🍝 PROMO SORRENTINOS + SALSA</h3>
+                    <p>¡Una combinación exquisita y lista para disfrutar! 🔥</p>
                     <div class="product-bottom">
-                        <span class="price">$8.500</span>
+                        <span class="price">$15.000</span>
                         <button class="add-btn" onclick="addToCart(7)">+ Agregar</button>
                     </div>
                 </div>
             </article>
 
-            <article class="product-card" data-category="otros">
-                <div class="product-image">
-                    <span class="product-tag">❄️ Freezada</span>
-                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85" alt="Tarta de pollo">
+            <!-- Producto 8: Arrollado de pollo -->
+            <article class="product-card" data-category="otros" data-product-id="8">
+                <div class="product-image" onclick="openImageModal(8)">
+                    <span class="product-tag">❄️ Freezado</span>
+                    <div class="slider-container" id="slider-8">
+                        <img src="https://iili.io/CmxlXqJ.png" alt="Arrollado de pollo">
+                    </div>
                 </div>
                 <div class="product-info">
-                    <h3>Tarta de pollo</h3>
-                    <p>Lista para conservar y cocinar.</p>
+                    <h3>🍗 Arrollado de pollo</h3>
+                    <p>Exquisito arrollado de pollo casero 🤤</p>
                     <div class="product-bottom">
-                        <span class="price">$9.000</span>
+                        <span class="price">$13.000</span>
                         <button class="add-btn" onclick="addToCart(8)">+ Agregar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 9: Alfajores de maicena -->
+            <article class="product-card" data-category="otros" data-product-id="9">
+                <div class="product-image" onclick="openImageModal(9)">
+                    <span class="product-tag">🍬 Dulce</span>
+                    <div class="slider-container" id="slider-9">
+                        <img src="https://iili.io/Cmxtn2e.png" alt="Alfajores de maicena">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>🍬 Alfajores de maicena</h3>
+                    <p>Deliciosos y tiernos alfajores de maicena 😍</p>
+                    <div class="product-bottom">
+                        <span class="price">$3.000</span>
+                        <button class="add-btn" onclick="addToCart(9)">+ Agregar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 10: Milanesas de pollo -->
+            <article class="product-card" data-category="milanesas" data-product-id="10">
+                <div class="product-image" onclick="openImageModal(10)">
+                    <span class="product-tag">🥩 Frescas</span>
+                    <div class="slider-container" id="slider-10">
+                        <img src="https://iili.io/CmxmfBp.png" alt="Milanesas de pollo 1">
+                        <img src="https://iili.io/Cmxpwxf.png" alt="Milanesas de pollo 2">
+                    </div>
+                    <button class="slider-btn prev-img" onclick="event.stopPropagation();slideProduct(10, -1)">‹</button>
+                    <button class="slider-btn next-img" onclick="event.stopPropagation();slideProduct(10, 1)">›</button>
+                    <div class="img-dots" id="dots-10">
+                        <span class="active" onclick="event.stopPropagation();goToImage(10, 0)"></span>
+                        <span onclick="event.stopPropagation();goToImage(10, 1)"></span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>🍗 Milanesas de pollo</h3>
+                    <p>¡Milanesas de pollo súper frescas y sabrosas! 🔥</p>
+                    <div class="product-bottom">
+                        <span class="price">$9.000 <small>1 kg</small></span>
+                        <button class="add-btn" onclick="addToCart(10)">+ Agregar</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 11: Empanadas -->
+            <article class="product-card" data-category="empanadas" data-product-id="11">
+                <div class="product-image" onclick="openImageModal(11)">
+                    <span class="product-tag">❄️ Freezadas</span>
+                    <div class="slider-container" id="slider-11">
+                        <img src="https://iili.io/CmzHkfR.png" alt="Empanadas">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>🥟 Empanadas</h3>
+                    <p>Riquísimas empanadas caseras para disfrutar cuando quieras 😋</p>
+                    <div class="product-bottom">
+                        <span class="price">$15.000 <small>docena</small></span>
+                        <button class="add-btn" onclick="addToCart(11)">+ Agregar</button>
                     </div>
                 </div>
             </article>
@@ -2265,6 +2717,33 @@ footer a:hover{
     </div>
 
 </section>
+
+
+<!-- MODAL DE IMAGEN DEL PRODUCTO -->
+<div class="image-modal" id="imageModal">
+    <div class="image-modal-content">
+        <button class="close-modal-img" onclick="closeImageModal()">✕</button>
+
+        <div class="modal-image-section">
+            <div class="slider-container-modal" id="modalSlider">
+                <!-- Las imágenes se inyectan desde JavaScript -->
+            </div>
+            <button class="slider-btn-modal prev-modal" onclick="modalSlide(-1)">‹</button>
+            <button class="slider-btn-modal next-modal" onclick="modalSlide(1)">›</button>
+            <div class="img-dots-modal" id="modalDots">
+                <!-- Los dots se inyectan desde JavaScript -->
+            </div>
+        </div>
+
+        <div class="modal-info-section">
+            <span class="modal-tag" id="modalTag">❄️ Freezado</span>
+            <h2 id="modalTitle">Nombre del producto</h2>
+            <div class="modal-price" id="modalPrice">$0</div>
+            <div class="modal-desc" id="modalDesc">Descripción completa del producto...</div>
+            <button class="modal-add-btn" onclick="modalAddToCart()">🛒 Agregar al pedido</button>
+        </div>
+    </div>
+</div>
 
 
 <!-- CÓMO PEDIR -->
@@ -2380,7 +2859,7 @@ footer a:hover{
 
                 <li>
                     <span class="check">✓</span>
-                    <span><strong>Variedad</strong><br>Pizzas, empanadas, milanesas y más.</span>
+                    <span><strong>Variedad</strong><br>Pastas, pizzas, milanesas, empanadas y más.</span>
                 </li>
 
                 <li>
@@ -2683,6 +3162,259 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 /* =========================================
+   SLIDER DE PRODUCTOS (IMÁGENES MÚLTIPLES)
+========================================= */
+
+const sliderState = {};
+
+function getSliderImages(productId) {
+    const container = document.getElementById(`slider-${productId}`);
+    if (!container) return [];
+    return container.querySelectorAll('img');
+}
+
+function getTotalImages(productId) {
+    return getSliderImages(productId).length;
+}
+
+function updateSlider(productId) {
+    const container = document.getElementById(`slider-${productId}`);
+    if (!container) return;
+    const current = sliderState[productId] || 0;
+    const total = getTotalImages(productId);
+    if (total <= 1) return;
+
+    container.style.transform = `translateX(-${current * 100}%)`;
+
+    const dots = document.getElementById(`dots-${productId}`);
+    if (dots) {
+        dots.querySelectorAll('span').forEach((dot, index) => {
+            dot.classList.toggle('active', index === current);
+        });
+    }
+
+    const productCard = container.closest('.product-image');
+    const prevBtn = productCard.querySelector('.prev-img');
+    const nextBtn = productCard.querySelector('.next-img');
+    if (prevBtn) prevBtn.style.display = total > 1 ? 'flex' : 'none';
+    if (nextBtn) nextBtn.style.display = total > 1 ? 'flex' : 'none';
+}
+
+function slideProduct(productId, direction) {
+    const total = getTotalImages(productId);
+    if (total <= 1) return;
+    if (!sliderState[productId]) sliderState[productId] = 0;
+    sliderState[productId] = (sliderState[productId] + direction + total) % total;
+    updateSlider(productId);
+}
+
+function goToImage(productId, index) {
+    const total = getTotalImages(productId);
+    if (index < 0 || index >= total) return;
+    sliderState[productId] = index;
+    updateSlider(productId);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.product-image[data-product]').forEach(el => {
+        const productId = parseInt(el.dataset.product);
+        const total = getTotalImages(productId);
+        if (total > 1) {
+            sliderState[productId] = 0;
+            updateSlider(productId);
+        } else {
+            const prevBtn = el.querySelector('.prev-img');
+            const nextBtn = el.querySelector('.next-img');
+            if (prevBtn) prevBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'none';
+        }
+    });
+});
+
+
+/* =========================================
+   MODAL DE IMAGEN DEL PRODUCTO
+========================================= */
+
+let modalProductId = null;
+let modalCurrentIndex = 0;
+let modalImages = [];
+
+// Datos completos de los productos para el modal
+const productData = {
+    1: {
+        name: "🥟 Sorrentinos con masa al huevo",
+        price: 9000,
+        tag: "❄️ Freezados",
+        desc: "Exquisitos sorrentinos caseros con masa al huevo 🍝\n📦 Caja de 15 unidades\n🍽️ Rinde: 2 porciones suculentas",
+        images: ["https://iili.io/Cmo1Cbt.png", "https://iili.io/CmoGYx9.png"]
+    },
+    2: {
+        name: "🍝 Fideos al huevo",
+        price: 5500,
+        tag: "❄️ Freezados",
+        desc: "Deliciosos fideos caseros al huevo 😋\n🌈 Variedades: Remolacha / Espinaca\n📦 Presentación: 500 g\n🍽️ Rinde: 2 porciones",
+        images: ["https://iili.io/Cmoh8wQ.png", "https://iili.io/CmobA67.png"]
+    },
+    3: {
+        name: "🫜 Fideos de remolacha",
+        price: 5500,
+        tag: "❄️ Freezados",
+        desc: "Sabrosos fideos caseros de remolacha ❤️\n📦 Presentación: 500 g\n🍽️ Rinde: 2 porciones",
+        images: ["https://iili.io/CmoyMMl.png"]
+    },
+    4: {
+        name: "🥟 Sorrentinos con masa de remolacha",
+        price: 9000,
+        tag: "❄️ Freezados",
+        desc: "Exquisitos sorrentinos caseros con masa de remolacha 😍\n🥬 Espinaca y muzzarella\n🥓 Jamón y muzzarella\n📦 Presentación: 15 unidades",
+        images: ["https://iili.io/CmxKXyB.png", "https://iili.io/Cmxqogf.png"]
+    },
+    5: {
+        name: "🍕 PROMO 3 PIZZAS",
+        price: 20000,
+        tag: "🔥 PROMO",
+        desc: "¡Promo irresistible para disfrutar en casa! 🔥\n🍕 1 Calabresa + 2 Muzzarella\n❄️ Todas frizadas\n📦 Incluye: 3 pizzas",
+        images: ["https://iili.io/CmxCsR4.png"]
+    },
+    6: {
+        name: "🍗 Albóndigas de pollo",
+        price: 9000,
+        tag: "❄️ Freezadas",
+        desc: "Deliciosas albóndigas de pollo caseras 😋\n🍗 Una opción sabrosa y práctica para disfrutar en familia",
+        images: ["https://iili.io/Cmxo49f.png"]
+    },
+    7: {
+        name: "🍝 PROMO SORRENTINOS + SALSA",
+        price: 15000,
+        tag: "🔥 PROMO",
+        desc: "¡Una combinación exquisita y lista para disfrutar! 🔥\n🍝 Sorrentinos\n🍅 Salsa bolognesa\n🧀 Queso rallado\n❄️ Producto frizado",
+        images: ["https://iili.io/CmxxDWN.png"]
+    },
+    8: {
+        name: "🍗 Arrollado de pollo",
+        price: 13000,
+        tag: "❄️ Freezado",
+        desc: "Exquisito arrollado de pollo casero 🤤\n🍗 Elaborado con 100% pechuga\n❄️ Producto frizado",
+        images: ["https://iili.io/CmxlXqJ.png"]
+    },
+    9: {
+        name: "🍬 Alfajores de maicena",
+        price: 3000,
+        tag: "🍬 Dulce",
+        desc: "Deliciosos y tiernos alfajores de maicena 😍\n🍬 Perfectos para acompañar unos mates\n📦 Presentación: 6 unidades",
+        images: ["https://iili.io/Cmxtn2e.png"]
+    },
+    10: {
+        name: "🍗 Milanesas de pollo",
+        price: 9000,
+        tag: "🥩 Frescas",
+        desc: "¡Milanesas de pollo súper frescas y sabrosas! 🔥\n🍗 Elaboradas con pollo\n🧄 Hechas con ajo y perejil\n❄️ Producto frizado\n📦 Presentación: 1 kg\n💲 1 kg: $9.000\n🔥 Promo: 2 kg por $16.000",
+        images: ["https://iili.io/CmxmfBp.png", "https://iili.io/Cmxpwxf.png"]
+    },
+    11: {
+        name: "🥟 Empanadas",
+        price: 15000,
+        tag: "❄️ Freezadas",
+        desc: "Riquísimas empanadas caseras para disfrutar cuando quieras 😋\n🥟 Pollo\n🥟 Carne\n🥟 Jamón y queso\n📦 Presentación: 1 docena\n❄️ Producto frizado",
+        images: ["https://iili.io/CmzHkfR.png"]
+    }
+};
+
+function openImageModal(productId) {
+    const data = productData[productId];
+    if (!data) return;
+
+    modalProductId = productId;
+    modalImages = data.images;
+    modalCurrentIndex = 0;
+
+    // Actualizar información
+    document.getElementById('modalTag').textContent = data.tag;
+    document.getElementById('modalTitle').textContent = data.name;
+    document.getElementById('modalPrice').innerHTML = `$${data.price.toLocaleString('es-AR')}`;
+    document.getElementById('modalDesc').textContent = data.desc;
+
+    // Actualizar slider de imágenes
+    const slider = document.getElementById('modalSlider');
+    slider.innerHTML = data.images.map(img =>
+        `<img src="${img}" alt="${data.name}">`
+    ).join('');
+
+    // Actualizar dots
+    const dotsContainer = document.getElementById('modalDots');
+    if (data.images.length > 1) {
+        dotsContainer.innerHTML = data.images.map((_, index) =>
+            `<span class="${index === 0 ? 'active' : ''}" onclick="modalGoTo(${index})"></span>`
+        ).join('');
+        dotsContainer.style.display = 'flex';
+    } else {
+        dotsContainer.style.display = 'none';
+    }
+
+    // Mostrar/ocultar flechas
+    const prevBtn = document.querySelector('.slider-btn-modal.prev-modal');
+    const nextBtn = document.querySelector('.slider-btn-modal.next-modal');
+    if (data.images.length > 1) {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+    } else {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+    }
+
+    updateModalSlider();
+    document.getElementById('imageModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function updateModalSlider() {
+    const slider = document.getElementById('modalSlider');
+    slider.style.transform = `translateX(-${modalCurrentIndex * 100}%)`;
+
+    const dots = document.getElementById('modalDots');
+    dots.querySelectorAll('span').forEach((dot, index) => {
+        dot.classList.toggle('active', index === modalCurrentIndex);
+    });
+}
+
+function modalSlide(direction) {
+    const total = modalImages.length;
+    if (total <= 1) return;
+    modalCurrentIndex = (modalCurrentIndex + direction + total) % total;
+    updateModalSlider();
+}
+
+function modalGoTo(index) {
+    if (index < 0 || index >= modalImages.length) return;
+    modalCurrentIndex = index;
+    updateModalSlider();
+}
+
+function modalAddToCart() {
+    if (modalProductId) {
+        addToCart(modalProductId);
+        closeImageModal();
+    }
+}
+
+// Cerrar modal con ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeImageModal();
+});
+
+// Cerrar modal al hacer clic fuera
+document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target === this) closeImageModal();
+});
+
+
+/* =========================================
    MENÚ HAMBURGUESA
 ========================================= */
 
@@ -2773,50 +3505,65 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 /* =========================================
-   PRODUCTOS
+   PRODUCTOS (11 productos)
 ========================================= */
 
 const products = {
 
     1:{
-        name:"Pizza de mozzarella",
-        price:8000,
-        image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+        name:"🥟 Sorrentinos con masa al huevo",
+        price:9000,
+        image:"https://iili.io/Cmo1Cbt.png"
     },
     2:{
-        name:"Empanadas de pollo",
-        price:7000,
-        image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+        name:"🍝 Fideos al huevo",
+        price:5500,
+        image:"https://iili.io/Cmoh8wQ.png"
     },
     3:{
-        name:"Empanadas de carne",
-        price:7000,
-        image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
+        name:"🫜 Fideos de remolacha",
+        price:5500,
+        image:"https://iili.io/CmoyMMl.png"
     },
     4:{
-        name:"Empanadas de JyQ",
-        price:7000,
-        image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+        name:"🥟 Sorrentinos con masa de remolacha",
+        price:9000,
+        image:"https://iili.io/CmxKXyB.png"
     },
     5:{
-        name:"Milanesas de pollo",
-        price:9000,
-        image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85"
+        name:"🍕 PROMO 3 PIZZAS",
+        price:20000,
+        image:"https://iili.io/CmxCsR4.png"
     },
     6:{
-        name:"Arrollado de pollo",
-        price:12000,
-        image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+        name:"🍗 Albóndigas de pollo",
+        price:9000,
+        image:"https://iili.io/Cmxo49f.png"
     },
     7:{
-        name:"Tarta de verduras",
-        price:8500,
-        image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85"
+        name:"🍝 PROMO SORRENTINOS + SALSA",
+        price:15000,
+        image:"https://iili.io/CmxxDWN.png"
     },
     8:{
-        name:"Tarta de pollo",
+        name:"🍗 Arrollado de pollo",
+        price:13000,
+        image:"https://iili.io/CmxlXqJ.png"
+    },
+    9:{
+        name:"🍬 Alfajores de maicena",
+        price:3000,
+        image:"https://iili.io/Cmxtn2e.png"
+    },
+    10:{
+        name:"🍗 Milanesas de pollo",
         price:9000,
-        image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85"
+        image:"https://iili.io/CmxmfBp.png"
+    },
+    11:{
+        name:"🥟 Empanadas",
+        price:15000,
+        image:"https://iili.io/CmzHkfR.png"
     }
 
 };
@@ -2996,6 +3743,8 @@ function updateModalSummary(){
 /* =========================================
    ENVIAR PEDIDO WHATSAPP
 ========================================= */
+
+const WHATSAPP_NUMBER = "5491131566089";
 
 function sendOrder(){
 
